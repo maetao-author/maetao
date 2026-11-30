@@ -4,7 +4,7 @@
 <title>newsletter swap with Mae Tao 𖹭 book besties</title>
 <link rel="icon" type="image/svg+xml" href="../nl/icons/newsletter.svg">
 <meta name="description" content="Romance authors: request a newsletter swap with Mae Tao.">
-<link rel="stylesheet" href="../nl/nl.css?v=1130c">
+<link rel="stylesheet" href="../nl/nl.css?v=1130d">
 <style>
   .sw{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
   @media (max-width:900px){.sw{grid-template-columns:1fr}}
@@ -46,14 +46,36 @@
   .livedot i{width:8px;height:8px;border-radius:50%;background:#7fae7a;box-shadow:0 0 0 0 rgba(127,174,122,.6);animation:livep 2s infinite}
   .livedot.off i{background:var(--muted);animation:none}
   @keyframes livep{70%{box-shadow:0 0 0 8px rgba(127,174,122,0)}100%{box-shadow:0 0 0 0 rgba(127,174,122,0)}}
+  /* cover upload on the form: a little book you tap to fill */
+  .covrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:6px}
+  .covpick{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .covdrop{position:relative;display:block;width:110px;aspect-ratio:2/3;border-radius:4px 12px 12px 4px;cursor:pointer;overflow:hidden;
+    background:repeating-linear-gradient(-45deg,transparent 0 8px,rgba(217,143,151,.12) 8px 16px),var(--blush);background-size:cover;background-position:center;
+    box-shadow:inset 6px 0 0 rgba(0,0,0,.06),0 0 0 2px var(--mauve),0 14px 22px -16px rgba(110,60,72,.6);transform:perspective(500px) rotateY(-10deg);transition:transform .45s cubic-bezier(.2,1.4,.4,1),box-shadow .3s}
+  .covdrop:hover,.covdrop.over{transform:perspective(500px) rotateY(0) translateY(-3px)}
+  .covdrop.over{box-shadow:inset 6px 0 0 rgba(0,0,0,.06),0 0 0 3px var(--rose),0 14px 22px -16px rgba(110,60,72,.6)}
+  .covdrop:focus-within{box-shadow:inset 6px 0 0 rgba(0,0,0,.06),0 0 0 3px var(--rose),0 14px 22px -16px rgba(110,60,72,.6)}
+  .covdrop.has{box-shadow:inset 5px 0 0 rgba(0,0,0,.12),0 14px 22px -14px rgba(47,36,39,.7)}
+  .covdrop.has .cvin{display:none}
+  .cvin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:var(--deeprose);padding:8px}
+  .cvin b{font:800 30px/1 var(--head)}
+  .cvin small{font-weight:800;font-size:12px;line-height:1.2}
+  .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+  .covx{border:0;background:none;font:800 12px var(--body);color:var(--muted);cursor:pointer;padding:2px 4px;text-decoration:underline}
+  .covside{display:grid;gap:4px;min-width:0}
+  .covside small{line-height:1.4}
+  @media (max-width:420px){.covrow{grid-template-columns:96px minmax(0,1fr);gap:14px}.covdrop{width:92px}}
   .tally{margin:6px 0 16px;color:var(--ink2);font-size:14px}
   .tally b{color:var(--deeprose)}
   .tix{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px 12px;padding-top:8px}
   .tik{position:relative;display:flex;gap:12px;align-items:center;min-width:0;padding:12px 14px 12px 12px;border-radius:18px;background:var(--paper);
     box-shadow:0 0 0 1.5px var(--soft),0 10px 20px -16px rgba(110,60,72,.5);transition:transform .35s var(--ease)}
   .tik:hover{transform:translateY(-2px) rotate(-.4deg)}
-  .tik .sp3{flex:0 0 34px;height:48px;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,rgba(0,0,0,.14) 0 4px,transparent 4px),var(--c,#f0c1c7);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 10px -6px rgba(47,36,39,.5);display:grid;place-items:center;color:rgba(255,255,255,.92);font:800 15px var(--head)}
+  .tik .sp3{position:relative;overflow:hidden;flex:0 0 48px;height:72px;border-radius:3px 7px 7px 3px;background:linear-gradient(90deg,rgba(0,0,0,.14) 0 4px,transparent 4px),var(--c,#f0c1c7);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 10px -6px rgba(47,36,39,.5);display:grid;place-items:center;color:rgba(255,255,255,.92);font:800 18px var(--head);transform:perspective(300px) rotateY(-12deg);transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+  .tik .sp3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tik .sp3.cvr::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18) 0 3px,rgba(255,255,255,.18) 3px 5px,transparent 9px),linear-gradient(120deg,rgba(255,255,255,.25),transparent 40%)}
+  .tik:hover .sp3{transform:perspective(300px) rotateY(0)}
   .tik .tx{min-width:0;flex:1}
   .tik .bk{display:block;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.1;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tik .au{display:block;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
@@ -135,9 +157,16 @@
           <input type="radio" name="heat" id="h3" value="steamy"><label for="h3"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>steamy</label>
           <input type="radio" name="heat" id="h4" value="spicy"><label for="h4"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>spicy</label>
         </div></div>
-      <div class="f2">
-        <div class="f"><label for="release_date">release date</label><input id="release_date" type="date"></div>
-        <div class="f"><label for="cover_url">cover image link</label><input id="cover_url" type="url" maxlength="400" placeholder="https://…/cover.jpg"></div>
+      <div class="covrow">
+        <div class="covpick"><span class="flabel">book cover</span>
+          <label class="covdrop" id="covDrop"><input type="file" id="cover_file" class="vh" accept="image/jpeg,image/png,image/webp" aria-label="upload your book cover">
+            <span class="cvin" id="covIn"><b>+</b><small>add your cover</small></span></label>
+          <button type="button" class="covx" id="covX" hidden>remove</button></div>
+        <div class="covside">
+          <div class="f"><label for="release_date">release date</label><input id="release_date" type="date"></div>
+          <div class="f"><label for="cover_url">or paste a cover link</label><input id="cover_url" type="url" maxlength="400" placeholder="https://…/cover.jpg"></div>
+          <small class="muted">Tap the book to upload. JPG or PNG, any size, I'll shrink it. Your cover shows on the swap board and in my letter.</small>
+        </div>
       </div>
       <div class="f"><label for="blurb">one-line hook (shown in my letter)</label><textarea id="blurb" maxlength="300" style="min-height:76px" placeholder="She swore she'd never play with him again…"></textarea></div>
 
@@ -149,7 +178,7 @@
       </div>
       <div class="f"><label for="notes">anything else?</label><textarea id="notes" maxlength="600" style="min-height:76px" placeholder="Sale dates, content warnings, a hello 𖹭"></textarea></div>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="check" id="okRow" style="margin:4px 0 16px"><input type="checkbox" id="ok" required><span>I'll feature Mae's book in my newsletter too, and I'm happy for her to email me about this swap. My pen name and book title can show on the swap board.</span></label>
+      <label class="check" id="okRow" style="margin:4px 0 16px"><input type="checkbox" id="ok" required><span>I'll feature Mae's book in my newsletter too, and I'm happy for her to email me about this swap. My pen name, book title and cover can show on the swap board.</span></label>
       <button class="btn rose wide" id="go">add my book 𖹭</button>
       <button class="btn ghost wide" type="button" id="del" hidden style="margin-top:10px">remove my swap</button>
     </form>
@@ -173,7 +202,7 @@
 </main>
 <footer class="nlfoot"><a class="wm" href="../" aria-label="Mae Tao home"><img src="../nl/logo.svg" alt="mae tao" width="140" height="100"></a></footer>
 
-<script src="../nl/config.js?v=1130c"></script><script src="../nl/nl.js?v=1130c"></script>
+<script src="../nl/config.js?v=1130d"></script><script src="../nl/nl.js?v=1130d"></script>
 <script>
 const $ = s => document.querySelector(s), F = $('#swapForm');
 // no month to pick: a new swap is pencilled in for next month, and Mae moves it on her desk if she likes
@@ -184,11 +213,36 @@ function preview() {
   const heat = (F.querySelector('[name=heat]:checked') || {}).value;
   $('#pBy').textContent = ['by ' + ($('#author_name').value || 'you'), $('#trope').value, heat, $('#release_date').value && 'out ' + $('#release_date').value].filter(Boolean).join(' · ');
   $('#pBlurb').textContent = $('#blurb').value || 'your hook goes here 𖹭';
-  const c = $('#cover_url').value.trim();
-  $('#pCover').style.backgroundImage = /^https:\/\//.test(c) ? `url("${c.replace(/"/g, '')}")` : '';
-  $('#pCover').innerHTML = /^https:\/\//.test(c) ? '' : '<img src="../nl/icons/swap.svg" alt="" style="width:60%">';
+  const link = $('#cover_url').value.trim(), c = coverData || (/^https:\/\//.test(link) ? link : '');
+  $('#pCover').style.backgroundImage = c ? `url("${c.replace(/"/g, '')}")` : '';
+  $('#pCover').innerHTML = c ? '' : '<img src="../nl/icons/swap.svg" alt="" style="width:60%">';
+  $('#covDrop').style.backgroundImage = c ? `url("${c.replace(/"/g, '')}")` : ''; $('#covDrop').classList.toggle('has', !!c); $('#covX').hidden = !c;
 }
 F.addEventListener('input', preview);
+/* the cover: picked or dropped onto the little book, shrunk in the browser, uploaded when the form is sent */
+let coverBlob = null, coverData = '';
+function shrinkCover(file) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const k = Math.min(1, 900 / im.height, 600 / im.width), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); c.toBlob(b => b ? ok({ blob: b, data: c.toDataURL('image/jpeg', .7) }) : no(new Error('blob')), 'image/jpeg', .86); };
+    im.onerror = () => { URL.revokeObjectURL(url); no(new Error('not an image')); };
+    im.src = url;
+  });
+}
+async function takeCover(file) {
+  if (!file) return;
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { NL.toast('a JPG or PNG cover works best 𖹭'); return; }
+  try { const r = await shrinkCover(file); coverBlob = r.blob; coverData = r.data; $('#cover_url').value = ''; preview(); NL.toast('lovely cover 𖹭'); }
+  catch { NL.toast('couldn’t read that image, try another?'); }
+}
+$('#cover_file').addEventListener('change', e => { takeCover(e.target.files[0]); e.target.value = ''; });
+['dragenter', 'dragover'].forEach(t => $('#covDrop').addEventListener(t, e => { e.preventDefault(); $('#covDrop').classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => $('#covDrop').addEventListener(t, e => { e.preventDefault(); $('#covDrop').classList.remove('over'); if (t === 'drop') takeCover(e.dataTransfer.files[0]); }));
+$('#covX').onclick = () => { coverBlob = null; coverData = ''; $('#cover_url').value = ''; preview(); };
+$('#cover_url').addEventListener('input', () => { if ($('#cover_url').value.trim()) { coverBlob = null; coverData = ''; } });
 const q = new URLSearchParams(location.search), H = location.hash.slice(1);
 const editToken = q.get('edit') || (H.startsWith('edit-') ? H.slice(5) : '');
 const startCode = q.get('code') || (H.startsWith('pass-') ? H.slice(5) : '');
@@ -254,10 +308,10 @@ function drawBoard(rows, changed) {
   $('#tally').innerHTML = rows.length ? [done && `<b>${done}</b> swapped ♡`, going && `<b>${going}</b> on the way`].filter(Boolean).join(' · ') : 'Every swap shows up here, live from my desk.';
   const shown = allTix ? rows : rows.slice(0, FEW);
   $('#tix').innerHTML = shown.map(r => {
-    const st = STEP[r.state] || 1, k = r.author_name + '|' + r.book_title + '|' + r.state;
+    const st = STEP[r.state] || 1, k = r.author_name + '|' + r.book_title + '|' + r.state + '|' + (r.cover_url || ''), cov = /^https:\/\/[^\s"'<>()]+$/.test(r.cover_url || '') ? r.cover_url : '';
     const dots = [1, 2, 3].map(n => `${n > 1 ? `<em class="${st >= n ? 'on' : st > n - 1 ? 'half' : ''}"></em>` : ''}<i class="${st >= n ? 'on' : ''}"></i>`).join('');
     return `<div class="tik ${r.state === 'swapped' ? 'swapped' : ''}${changed && !old.has(k) ? ' flash' : ''}" data-k="${NL.esc(k)}">
-      <span class="sp3" style="--c:${tint(r.book_title)}" aria-hidden="true">${NL.esc((r.book_title || '?').trim().charAt(0).toUpperCase())}</span>
+      <span class="sp3 ${cov ? 'cvr' : ''}" style="--c:${tint(r.book_title)}" aria-hidden="true">${NL.esc((r.book_title || '?').trim().charAt(0).toUpperCase())}${cov ? `<img src="${NL.esc(cov)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('cvr');this.remove()">` : ''}</span>
       <span class="tx"><span class="bk">${NL.esc(r.book_title)}</span><span class="au">by ${NL.esc(r.author_name)}</span>
       <span class="trk" aria-label="${WORD[r.state] || r.state}">${dots}<small>${WORD[r.state] || r.state}</small></span></span>
       ${r.state === 'swapped' ? '<span class="swstamp">swapped ♡</span>' : ''}</div>`;
@@ -288,6 +342,7 @@ F.addEventListener('submit', async e => {
     list_size: v('list_size') ? Math.max(0, parseInt(v('list_size'), 10) || 0) : null, blurb: v('blurb') || null, notes: v('notes') || null };
   const btn = $('#go'); NL.busy(btn, true);
   try {
+    if (coverBlob && NL.live()) { const u = await NL.uploadCover(coverBlob); if (u) { row.cover_url = u; $('#cover_url').value = u; coverBlob = null; coverData = ''; } }
     if (editToken) { await NL.swapUpdate(editToken, row); NL.busy(btn, false, 'save changes'); NL.toast('saved 𖹭 your letter entry is updated'); NL.petals(innerWidth / 2, innerHeight / 2, 12); return; }
     const r = await NL.swap(row, v('code').toUpperCase());
     F.innerHTML = `<div class="done"><div class="tile big" style="margin:0 auto"><img src="../nl/icons/swap.svg" alt=""></div>
