@@ -74,8 +74,8 @@ body{background-attachment:fixed}
 .blk .top{display:flex;gap:8px;align-items:center;margin-bottom:10px}
 .blk .top .tag{font-size:12px}
 .blk .top .sp{flex:1}
-.blk .mini{border:0;background:var(--soft);width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--ink2);font-size:13px;transition:background .2s,transform .2s var(--ease)}
-.blk .mini:hover{background:var(--pink);transform:scale(1.08)}
+.blk .mini,.softlist .mini{display:inline-grid;place-items:center;padding:0;flex:0 0 auto;line-height:1;font-family:var(--body);border:0;background:var(--soft);width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--ink2);font-size:13px;transition:background .2s,transform .2s var(--ease)}
+.blk .mini:hover,.softlist .mini:hover{background:var(--pink);transform:scale(1.08)}
 .blk[data-t=letter]{background:linear-gradient(160deg,var(--paper),#fff6f3)}
 .blk[data-t=news]{background:linear-gradient(160deg,var(--blush),#fdeeed)}
 .blk[data-t=book],.blk[data-t=ama]{background:linear-gradient(160deg,#f3e9ea,#efe2e4)}
@@ -196,9 +196,9 @@ body{background-attachment:fixed}
 .s-sage{background:linear-gradient(165deg,#b9c3b0,#97a38f 75%,#8a9683);color:#fff}
 .s-sage .l{color:#f2f4ee}.s-sage .pill{background:rgba(255,255,255,.28);color:#fff}
 .s-mauve{background:linear-gradient(165deg,#f3e3e6,#dfc1c8 70%,#d3afb8)}
-.mini{display:flex;align-items:flex-end;gap:5px;height:30px;margin-top:auto;padding-top:12px}
-.mini i{flex:1;border-radius:7px;height:var(--h);min-height:5px;background:rgba(255,255,255,.65);box-shadow:inset 0 1px 0 #fff}
-.mini i:last-child{background:rgba(255,255,255,.95)}
+.stat .mini{display:flex;align-items:flex-end;gap:5px;height:30px;margin-top:auto;padding-top:12px}
+.stat .mini i{flex:1;border-radius:7px;height:var(--h);min-height:5px;background:rgba(255,255,255,.65);box-shadow:inset 0 1px 0 #fff}
+.stat .mini i:last-child{background:rgba(255,255,255,.95)}
 .s-sage .mini i{background:rgba(255,255,255,.35)}.s-sage .mini i:last-child{background:rgba(255,255,255,.85)}
 
 /* growth: hatched capsules + a tall dark capsule for this week */
@@ -275,3 +275,7 @@ body{background-attachment:fixed}
 @media (max-width:900px){.ordgrid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.ostats{grid-template-columns:repeat(2,minmax(0,1fr))}.ost b{font-size:24px}}
 .r.ord .main small b{display:inline;color:var(--ink)}
+
+.swboard{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.swboard .lab{margin-right:4px}
+.swboard a.chip{text-decoration:none}
