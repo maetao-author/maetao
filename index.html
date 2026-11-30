@@ -688,15 +688,11 @@ footer .brand{justify-content:center;font-size:30px;margin-bottom:6px}
 .cd-spine{width:12px;right:auto;background:linear-gradient(90deg,#2f2427,#4a3a3f);transform:rotateY(-90deg);transform-origin:left center;color:#f3dfe2;font-size:8px;writing-mode:vertical-rl;overflow:hidden;white-space:nowrap;padding:6px 0;display:flex;align-items:center;font-family:var(--body)}
 .cd-back{background:#3d2f33;transform:rotateY(180deg) translateZ(1px)}
 .cdx:hover .cd3,.cdx:focus-visible .cd3{transform:translateY(-16px) translateZ(26px) rotateY(18deg)}
-/* the playing CD, like the now-playing deck: the case turns to face you and its disc slides out to the right and spins.
-   It's laid out flat (no 3D stacking), and the CD makes room for the disc so it never covers its neighbours. */
-.cdx.on{width:calc(var(--s)*1.62);margin:0 calc(var(--s)*.1) 0 calc(var(--s)*.3);transform-style:flat;z-index:2}
-.cdx.on .cd3{transform:none;z-index:2}
-.cdisc{position:absolute;left:3%;bottom:3%;width:calc(var(--s)*.94);height:calc(var(--s)*.94);border-radius:50%;z-index:1;opacity:0;transition:left .7s cubic-bezier(.3,1.2,.4,1) .15s,opacity .2s;pointer-events:none}
-.cdisc .disc{position:absolute;inset:0;width:100%;height:100%;margin:0;transition:none}
-.cdx.on .cdisc{opacity:1;left:calc(var(--s)*.66)}
-.cdx.on.playing .cdisc .disc{animation:spin 3.2s linear infinite}
-.cdx.on::after{content:'♫';position:absolute;left:calc(var(--s)*1.1);top:-24px;color:var(--deeprose);font-size:18px;line-height:1;z-index:3}
+/* the playing CD pulls out and turns to face you so the whole album cover shows (no disc; the disc lives in the now-playing deck).
+   It's laid out flat (no 3D stacking) and takes its full width so it never covers its neighbours. */
+.cdx.on{width:var(--s);margin:0 calc(var(--s)*.12) 0 calc(var(--s)*.3);transform-style:flat;z-index:2}
+.cdx.on .cd3{transform:translateY(-6px);z-index:2;box-shadow:0 10px 18px -8px rgba(0,0,0,.45)}
+.cdx.on::after{content:'♫';position:absolute;right:-4px;top:-28px;color:var(--deeprose);font-size:18px;line-height:1;z-index:3}
 .cdx.on.playing::after{animation:hbeat 1.6s infinite}
 .cdx:focus-visible{outline:none}.cdx:focus-visible .cd-front{box-shadow:0 0 0 3px var(--rose)}
 .mshelf{margin-top:18px;padding-top:4px}.mshelf+.mshelf{margin-top:26px}
@@ -769,7 +765,7 @@ footer .brand{justify-content:center;font-size:30px;margin-bottom:6px}
 .abooks button.on{box-shadow:0 0 0 3px var(--rose);transform:translateY(-2px)}
 .abs{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--ink2);cursor:pointer}
 @media (max-width:560px){.shelfrow{padding:0 12px}.sb.open .sb3,.sb.open:hover .sb3{transform:translate3d(calc(var(--d)/2 + 10px),-30px,120px) rotateY(-90deg)}.disc{width:130px;height:130px}.deckcase{width:140px;height:140px}}
-@media (prefers-reduced-motion:reduce){body:not(.fxon) :is(.disc.twirl,.cdx.on.playing .cdisc .disc,.cdx.on.playing::after,.sb.arrive,.cmsg,.ldot){animation:none}body:not(.fxon) :is(.sb3,.cd3,.cdisc,.cdx){transition:none}}
+@media (prefers-reduced-motion:reduce){body:not(.fxon) :is(.disc.twirl,.cdx.on.playing::after,.sb.arrive,.cmsg,.ldot){animation:none}body:not(.fxon) :is(.sb3,.cd3,.cdx){transition:none}}
 .hint{font-size:12.5px;margin-top:-6px;margin-bottom:10px;min-height:18px}
 .hint.ok{color:#5f6352}.hint.bad{color:var(--deeprose)}
 .desk-row{padding:10px 0;border-top:1.5px dashed rgba(198,168,167,.45)}
@@ -2855,7 +2851,7 @@ const Music = (() => {
   /* ---------- the rack ---------- */
   function cdHTML(x, i){
     return `<button class="cdx ${i === cur ? 'on' : ''}" data-i="${i}" aria-label="play ${esc(x.t)} by ${esc(x.a)}">
-      <span class="cdisc"><span class="disc" style="--art:url('${esc(x.art)}')"><b></b><i></i></span></span><span class="cd3"><span class="cdf cd-front"><img src="${esc(x.art)}" alt="" loading="lazy"><i class="gloss"></i></span>
+      <span class="cd3"><span class="cdf cd-front"><img src="${esc(x.art)}" alt="" loading="lazy"><i class="gloss"></i></span>
       <span class="cdf cd-spine"><b>${esc(x.t)}</b> · ${esc(x.a)}</span><span class="cdf cd-back"></span></span></button>`;
   }
   function shelfHTML(sh, si){
