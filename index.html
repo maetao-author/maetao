@@ -6,7 +6,7 @@
 <title>Mae Tao · author</title>
 <meta name="description" content="Books, news and letters from author Mae Tao.">
 
-<script src="bonus/scenes.js?v=1130b"></script>
+<script src="bonus/scenes.js?v=1130c"></script>
 <script>
 /* 𖹭 MAE TAO SITE SETTINGS 𖹭
    Everything you need to change lives in this one block.
@@ -115,10 +115,18 @@ window.MAE_SITE = {
       body: "Hi, I'm Mae. Jane Austen ruined me early, and I've been chasing that feeling ever since.\n\nCall It a Let is my first book. It has two rivals, one bed, a pillow wall that never stood a chance, and a man who really should have said it sooner. Book two is already giving me trouble, which I'm taking as a good sign.\n\nThank you for being here. I hope you find a little comfort and a little chaos, and that you leave with at least one fictional man to be mad at.",
       signoff: "with love,", sign: "Mae ♡", ps: "" }
   ],
-  quotesFrom: "my beta readers, who read an early draft",   // shown above the quotes so readers know who they're from
-  quotes: [   // real words only, used with each reader's OK. Blank list = the section hides
-    { text: "Paste a beta reader's real words here.", who: "@handle · beta reader" },
-    { text: "Paste another one here.", who: "first name · beta reader" }
+  // what readers say, on the home page. Real words only, used with each reader's OK.
+  // group: "beta" or "early" (the groups are named just below). platform: instagram, threads, facebook, tiktok or goodreads. An empty list hides the section.
+  quoteGroups: [
+    { id: "beta", title: "beta readers", note: "read an early draft" },
+    { id: "early", title: "early readers", note: "read it before release day" }
+  ],
+  quotes: [
+    { group: "beta", text: "Rivals to lovers with real stakes. The banter lands, the heat is earned, and the second-chance payoff is worth every point.", name: "Marielle", handle: "@itsmissrachelle", platform: "instagram" },
+    { group: "beta", text: "It moves like a good rally: fast, then faster, then one long breath before the point and mind you I knew nothing about tennis. I now have opinions about tiebreaks.", name: "Anna", handle: "@cz4rih4nna", platform: "instagram" },
+    { group: "early", text: "Banter: ace. Heat: ace. Emotional damage: double fault, in the best way.", name: "Jon", handle: "@neccklong", platform: "threads" },
+    { group: "early", text: "Stephen Lior is a whole emotional support character and I need ten more of him.", name: "Sai", handle: "@ishi_reads", platform: "facebook" },
+    { group: "early", text: "Stephen, I'm sorry for everything I called you in the first eight chapters.", name: "Yvonne", handle: "@yvonne4tiu", platform: "facebook" }
   ],
   bonus: [    // the secret shelf: unlocks after a reader joins your newsletter. kind: "scene", "art" or "link". book: the book's id (extras are grouped by book)
     ...(window.MAE_SCENES || []),   // the deleted scenes live in bonus/scenes.js (word for word, with their notes)
@@ -387,10 +395,42 @@ section[data-view]:not(#quiz):not(#reviews){padding-top:50px}
 @media (max-width:820px){.lovesgrid{grid-template-columns:minmax(0,1fr);gap:4px}.lovearrow{margin:-6px 0 0 150px;rotate:62deg;width:84px;height:50px}}
 @media (max-width:560px){.lovescript{font-size:40px}.loveshelf .lib-deco{margin-left:2px;transform:translateZ(-30px)}.loveshelf .teaset img:first-child{height:54px!important}.loveshelf .teaset img+img{height:33px!important;margin-left:-6px!important}.loveshelf .piglet img{height:88px!important}.loveshelf .pooh img{height:100px!important}.loveshelf .shelfrow{padding:0 6px 0 12px}.lovetag{font-size:19px}.loveshelf .sb.open .sb3,.loveshelf .sb.open:hover .sb3{transform:translate3d(var(--ox,0px),-30px,110px) rotateY(-90deg)}}
 
-/* quotes */
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.quote{font-family:var(--serif);font-size:23px;line-height:1.25}
-.quote .who{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:12px;display:block}
+/* what readers say: taped note cards in two groups with a little tennis net between */
+.court{display:grid;gap:8px}
+.qghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.qghead small{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.qrow{display:grid;gap:22px 20px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.qrow.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qrow.n1{grid-template-columns:minmax(0,640px)}
+.qcard{position:relative;margin:0;min-width:0;padding:30px 24px 20px;border-radius:22px;background:var(--bg,var(--paper));box-shadow:var(--sh);transform:rotate(var(--tilt,0deg));transition:transform .5s cubic-bezier(.2,1.4,.4,1),box-shadow .4s}
+.qcard.rv{opacity:0;transform:translateY(22px) rotate(var(--tilt,0deg))}
+.qcard.rv.in{opacity:1;transform:rotate(var(--tilt,0deg))}
+.qcard.rv.in:hover,.qcard:hover{transform:rotate(0deg) translateY(-4px)}
+.qcard::before{content:'“';position:absolute;right:16px;top:-6px;font-family:var(--serif);font-size:96px;line-height:1;color:var(--rose);opacity:.28;pointer-events:none}
+.qtape{position:absolute;left:50%;top:-11px;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(90deg,rgba(240,193,199,.9) 0 10px,rgba(246,212,217,.9) 10px 20px);box-shadow:0 2px 4px rgba(110,60,72,.12)}
+.qcard:nth-child(2n) .qtape{background:repeating-linear-gradient(90deg,rgba(199,200,185,.92) 0 10px,rgba(218,219,207,.92) 10px 20px);transform:translateX(-50%) rotate(2.5deg)}
+.qcard blockquote{margin:0;font-family:var(--serif);font-size:22px;line-height:1.28;color:var(--ink);overflow-wrap:break-word}
+.qcard figcaption{display:flex;align-items:center;gap:10px;margin-top:18px;min-width:0}
+.qball{flex:0 0 38px;width:38px;height:38px;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;font:800 15px var(--head);color:#4b5320;
+  background:radial-gradient(circle at 32% 28%,#fbffd9,#e4ef8a 45%,#c9d65c);box-shadow:inset 0 -3px 6px rgba(90,100,20,.25),0 6px 10px -6px rgba(80,90,20,.6);position:relative;overflow:hidden}
+.qball::before,.qball::after{content:'';position:absolute;width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.7);top:0}
+.qball span{position:relative;z-index:1;text-shadow:0 0 4px #f3f8c4,0 0 2px #f3f8c4}
+.qball::before{left:-29px}.qball::after{right:-29px}
+.qball.hop{animation:qhop .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes qhop{0%{transform:none}30%{transform:translateY(-16px) rotate(-120deg)}55%{transform:translateY(0) rotate(-200deg) scale(1.08,.9)}75%{transform:translateY(-5px) rotate(-250deg)}100%{transform:rotate(-270deg)}}
+.qwho{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.2}
+.qwho b{font-size:15px;color:var(--ink)}
+.qwho small{font-family:var(--mono);font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qplat{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 8px;border-radius:999px;background:var(--paper);box-shadow:0 0 0 1.5px var(--soft);font-size:11.5px;font-weight:800;color:var(--ink2)}
+.qplat svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.qnet{position:relative;height:56px;margin:14px 0 18px}
+.qnet::before{content:'';position:absolute;left:0;right:0;top:26px;height:14px;border-top:3px solid var(--mauve);border-radius:2px;opacity:.7;
+  background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(155,110,120,.22) 6px 7px),repeating-linear-gradient(0deg,transparent 0 5px,rgba(155,110,120,.22) 5px 6px)}
+.qnball{position:absolute;top:8px;left:0;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fbffd9,#dbe676 55%,#c2cf55);box-shadow:0 3px 5px -2px rgba(80,90,20,.5);animation:rally 5.5s ease-in-out infinite alternate}
+@keyframes rally{0%{left:2%;top:22px}25%{left:26%;top:-10px}50%{left:50%;top:14px}75%{left:74%;top:-10px}100%{left:96%;top:22px}}
+body.calm .qnball{animation:none;left:50%;top:10px}
+@media (max-width:900px){.qrow,.qrow.n2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.qrow,.qrow.n2,.qrow.n1{grid-template-columns:minmax(0,1fr);gap:24px}.qcard blockquote{font-size:20px}.qcard{padding:28px 20px 18px}}
 
 /* events + letters */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -1406,8 +1446,14 @@ document.body.className = (localStorage.getItem('mt.theme') || 't-candy') + (loc
 
   <section id="reviews" data-view="home">
     <div class="wrap">
-      <div class="lab rv">what early readers say</div><p class="meta rv" id="quotesFrom" style="margin:4px 0 0"></p>
-      <div class="quotes" id="quotes" style="margin-top:14px"></div>
+      <div class="shead rv">
+        <div>
+          <div class="lab">courtside notes</div>
+          <h2 class="h2">what readers <em>are saying</em></h2>
+          <p class="sub">From the very first people to read Call It a Let.</p>
+        </div>
+      </div>
+      <div class="court" id="quotes"></div>
     </div>
   </section>
 
@@ -1804,15 +1850,48 @@ function renderQuiz(){
 }
 function answer(v){ qans.push(v); qi++; renderQuiz(); }
 
+/* what readers say: one row of note cards per group (beta readers, early readers), with a tennis net between them */
+function renderQuotes(){
+  const real = (S.quotes || []).filter(q => q && q.text && !/^paste /i.test(q.text));   // placeholders stay hidden until real quotes are pasted in
+  if (!real.length) { $('#reviews').style.display = 'none'; return; }
+  const groups = (S.quoteGroups || []).length ? S.quoteGroups : [{ id: '', title: 'early readers', note: '' }];
+  const known = new Set(groups.map(g => g.id));
+  const inG = g => real.filter(q => (q.group || '') === g.id || (g === groups[0] && !known.has(q.group || '')));
+  const plat = p => { const k = String(p || '').toLowerCase(); return SOC_ICON[k] ? `<span class="qplat ${esc(k)}"><svg viewBox="0 0 24 24" aria-hidden="true">${SOC_ICON[k]}</svg>${esc(k)}</span>` : (k ? `<span class="qplat">${esc(k)}</span>` : ''); };
+  let n = 0;
+  const card = q => { const i = n++, who = q.name || q.who || '', first = String(who).trim().charAt(0).toUpperCase() || '♡';
+    return `<figure class="qcard rv" style="--tilt:${[-1.4, 1.1, -.6, 1.5, -1.1][i % 5]}deg;--bg:var(${['--blush', '--paper', '--soft'][i % 3]})">
+      <span class="qtape" aria-hidden="true"></span>
+      <blockquote>${esc(q.text)}</blockquote>
+      <figcaption><button class="qball" type="button" aria-label="bounce the ball"><span>${esc(first)}</span></button>
+        <span class="qwho"><b>${esc(who)}</b>${q.handle ? `<small>${esc(q.handle)}</small>` : ''}</span>${plat(q.platform)}</figcaption></figure>`; };
+  const rows = groups.map(g => [g, inG(g)]).filter(([, l]) => l.length);
+  $('#quotes').innerHTML = rows.map(([g, l], gi) => `${gi ? '<div class="qnet" aria-hidden="true"><span class="qnball"></span></div>' : ''}
+    <div class="qgroup"><div class="qghead rv"><span class="tape ${gi % 2 ? 'sage' : ''}">${esc(g.title)}</span>${g.note ? `<small>${esc(g.note)}</small>` : ''}</div>
+    <div class="qrow n${Math.min(l.length, 3)}">${l.map(card).join('')}</div></div>`).join('');
+  if (window.IntersectionObserver && window.rvObs) $$('#quotes .rv').forEach(e => rvObs.observe(e));
+}
+// tap a reader's tennis ball: it hops and goes "pock"
+let pockCtx;
+document.addEventListener('click', e => {
+  const b = e.target.closest('.qball'); if (!b) return;
+  b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop');
+  if (calmFx()) return;
+  try {
+    pockCtx = pockCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const c = pockCtx, t = c.currentTime + .01, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(170, t + .09);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.45, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + .14);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + .16);
+  } catch {}
+});
+
 /* about, quotes, events, letters */
 function renderRest(){
   $('#bio').innerHTML = S.bio.map(p => `<p>${esc(p)}</p>`).join('');
   renderLoves();
   if (imgSrc(S.photo)) { $('#portrait').innerHTML = `<img src="${esc(imgSrc(S.photo))}" alt="${esc(S.name)}" loading="lazy">`; $('#ptag').hidden = false; }
-  const realQuotes = (S.quotes || []).filter(q => q && q.text && !/^paste /i.test(q.text));   // placeholders stay hidden until real quotes are pasted in
-  $('#quotes').innerHTML = realQuotes.map((q, i) => `<div class="card quote rv" style="${i % 2 ? 'background:var(--sage-xl)' : 'background:var(--blush)'}">“${esc(q.text)}”<span class="who">${esc(q.who)}</span></div>`).join('');
-  if (!realQuotes.length) $('#reviews').style.display = 'none';
-  $('#quotesFrom').textContent = S.quotesFrom ? 'from ' + S.quotesFrom + ' 𖹭' : '';
+  renderQuotes();
 
   const today = new Date().toISOString().slice(0, 10);
   const evs = window._evs = (S.events || []).filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
@@ -1837,6 +1916,7 @@ const SOC_ICON = {
   threads: '<path d="M16.2 11.4c-.4-2.4-2-3.5-4.1-3.5-2.4 0-3.9 1.6-3.9 3.6 0 1.9 1.4 3.2 3.4 3.2 2.6 0 4.1-2 4.1-5.2 0-.9 0 2.3 0 3 0 1.8 1.1 2.8 2.4 2.8 1.6 0 2.4-1.7 2.4-4.3C20.5 6.4 17 3 12 3a9 9 0 1 0 5.3 16.3"/>',
   goodreads: '<circle cx="11.5" cy="10" r="4.5"/><path d="M16 5.5v9.5a5 5 0 0 1-9.2 2.7"/>',
   amazon: '<path d="M4 15c4.5 3 11.5 3 16 0M17 13.5l3 1.5-1 3"/>',
+  facebook: '<path d="M14.2 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8.6v3h2.6V21"/>',
   youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>'
 };
 // the 3D social buttons (contact page + about page): platform name and @handle, taken from the link
@@ -3720,9 +3800,9 @@ route();
 if (/static/.test(location.search)) document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
 </script>
 <!-- 𖹭 newsletter: settings live in nl/config.js -->
-<link rel="stylesheet" href="nl/embed.css?v=1130b">
-<script src="nl/config.js?v=1130b"></script>
-<script src="nl/nl.js?v=1130b"></script>
-<script src="nl/embed.js?v=1130b"></script>
+<link rel="stylesheet" href="nl/embed.css?v=1130c">
+<script src="nl/config.js?v=1130c"></script>
+<script src="nl/nl.js?v=1130c"></script>
+<script src="nl/embed.js?v=1130c"></script>
 </body>
 </html>
