@@ -178,8 +178,7 @@ function reminders() {
     out.push({ k: 'warn', ic: 'flask', t: 'goes out within 24 hours', s: `Send yourself a test of “${i.subject}” first`, go: 'write', b: 'test', issue: i.id }));
   const ns = D.swaps.filter(s => s.status === 'new').length;
   if (ns) out.push({ k: 'warn', ic: 'pic:swap.svg', t: `${ns} new swap request${ns > 1 ? 's' : ''}`, s: 'authors are waiting to hear back', go: 'swaps', b: 'review' });
-  const thisMonth = iso(now).slice(0, 7);
-  const unplaced = D.swaps.filter(s => s.status === 'approved' && s.month <= thisMonth && !s.issue_id).length;
+  const unplaced = D.swaps.filter(s => s.status === 'approved' && !s.issue_id).length;   // swaps have no month to wait for any more: approved means 'put me in a letter'
   if (unplaced) out.push({ k: 'warn', ic: 'gift', t: `${unplaced} approved swap${unplaced > 1 ? 's' : ''} not in a letter yet`, s: 'add them to your next letter', go: 'write', b: 'add' });
   D.swaps.filter(s => s.release_date && ['approved', 'scheduled', 'sent'].includes(s.status)).forEach(s => {
     const d = (new Date(s.release_date + 'T00:00:00') - now) / day;
@@ -278,7 +277,7 @@ function renderHome() {
   const sends = D.newsletter_sends.filter(s => !s.is_test), thisM = iso(now).slice(0, 7);
   $('#sSent').textContent = sends.length; $('#sSentTag').textContent = `${sends.filter(s => (s.sent_at || '').startsWith(thisM)).length} / 2 this month`;
   mini('#m3', Array.from({ length: 6 }, (_, i) => { const d = new Date(); d.setMonth(d.getMonth() - 5 + i); const k = iso(d).slice(0, 7); return sends.filter(s => (s.sent_at || '').startsWith(k)).length; }));
-  const sw = D.swaps.filter(s => s.month === thisM && s.status !== 'declined');
+  const sw = D.swaps.filter(s => s.status !== 'declined' && !(s.status === 'sent' && s.reciprocal_sent));   // swaps still on the way (the same ones readers see moving on /swap)
   $('#sSwap').textContent = sw.length; $('#sSwapTag').textContent = `${D.swaps.filter(s => s.status === 'new').length} new`;
   mini('#m4', Array.from({ length: 6 }, (_, i) => D.swaps.filter(s => inRange(s.created_at, now - (6 - i) * 7 * day, now - (5 - i) * 7 * day)).length));
 
@@ -293,8 +292,8 @@ function renderHome() {
   const wmax = Math.max(1, ...slots.map(w => w.n)), cur = slots[5].n, prev = slots[4].n;
   const ch = prev ? Math.round((cur - prev) / prev * 100) : null;   // no "+100%" out of nothing: with an empty last period it just says "new"
   $('#gNum').textContent = cur; $('#gLbl').textContent = `new readers this ${span}`;
-  const hNow = Math.round(cur / wmax * 72 + 10);
-  $('#bars').innerHTML = slots.map((w, i) => { const hh = Math.round(w.n / wmax * 72 + 10); return `<div class="c ${i === 5 ? 'now' : ''}" style="--h:${hh}%" tabindex="0" aria-label="${w.lab}: ${w.n} new"><b>${w.n}</b><i></i><span>${w.lab}</span></div>`; }).join('')
+  const hNow = Math.round(cur / wmax * 60 + 10);
+  $('#bars').innerHTML = slots.map((w, i) => { const hh = Math.round(w.n / wmax * 60 + 10); return `<div class="c ${i === 5 ? 'now' : ''}" style="--h:${hh}%" tabindex="0" aria-label="${w.lab}: ${w.n} new"><b>${w.n}</b><i></i><span>${w.lab}</span></div>`; }).join('')
     + `<div class="guide" style="bottom:${hNow}%"><span class="pill dark">${ch === null ? (cur ? 'new 𖹭' : '0') : (ch >= 0 ? '+' : '') + ch + '%'}</span></div>`;
 
   // sources
@@ -536,7 +535,7 @@ function homeOrders() {
     + (ordersErr ? `<p class="muted" style="grid-column:1/-1;margin:0">Orders aren't switched on in your database yet. Open <b>setup</b> in orders ↗</p>` : '');
   const wk = Array.from({ length: 6 }, (_, i) => { const end = now - (5 - i) * 7 * day; return { lab: i === 5 ? 'this wk' : fmt(end - 7 * day), n: ok.filter(o => { const t = new Date(o.created_at).getTime(); return t > end - 7 * day && t <= end; }).reduce((n, o) => n + (o.copies || 0), 0) }; });
   const m = Math.max(1, ...wk.map(w => w.n));
-  $('#oBars').innerHTML = wk.map((w, i) => `<div class="c ${i === 5 ? 'now' : ''}" style="--h:${Math.round(w.n / m * 72 + 10)}%" tabindex="0" aria-label="${w.lab}: ${w.n} copies"><b>${w.n}</b><i></i><span>${w.lab}</span></div>`).join('');
+  $('#oBars').innerHTML = wk.map((w, i) => `<div class="c ${i === 5 ? 'now' : ''}" style="--h:${Math.round(w.n / m * 60 + 10)}%" tabindex="0" aria-label="${w.lab}: ${w.n} copies"><b>${w.n}</b><i></i><span>${w.lab}</span></div>`).join('');
 }
 let oFilter = 'new';
 const O_LAB = { new: 'check payment', paid: 'paid · to ship', shipped: 'shipped', cancelled: 'cancelled' };
@@ -612,21 +611,20 @@ $('#csv').onclick = () => {
 let wFilter = 'new';
 function renderSwaps() {
   const W = D.swaps, c = st => W.filter(s => st === 'all' || s.status === st).length;
-  // the same spots readers see on the public swap board (/swap)
-  const slots = Math.max(1, Number(N.swapSlots) || 4), now = new Date();
-  $('#swBoard').innerHTML = `<span class="lab">public swap board</span>` + Array.from({ length: 3 }, (_, i) => { const d = new Date(now.getFullYear(), now.getMonth() + i, 15), k = iso(d).slice(0, 7);
-    const taken = W.filter(s => s.month === k && s.status !== 'declined').length;
-    return `<span class="chip ${taken >= slots ? 'on' : ''}">${d.toLocaleDateString('en', { month: 'short' }).toLowerCase()} · ${taken}/${slots} taken</span>`; }).join('') + `<a class="chip" href="../swap/#board" target="_blank" rel="noopener">see it live ↗</a>`;
+  // the same board readers see on /swap: each swap and how far it got
+  const live = W.filter(s => s.status !== 'declined'), sw2 = live.filter(s => s.status === 'sent' && s.reciprocal_sent).length;
+  const half = live.filter(s => s.status === 'sent' && !s.reciprocal_sent).length, booked = live.filter(s => ['approved', 'scheduled'].includes(s.status)).length, asked = live.filter(s => s.status === 'new').length;
+  $('#swBoard').innerHTML = `<span class="lab">public swap board</span><span class="chip">${sw2} swapped ♡</span><span class="chip">${half} half swapped</span><span class="chip">${booked} booked</span><span class="chip">${asked} waiting on you</span><a class="chip" href="../swap/#board" target="_blank" rel="noopener">see it live ↗</a>`;
   $('#swf').innerHTML = ['new', 'approved', 'scheduled', 'sent', 'declined', 'all'].map(k => `<button class="chip ${wFilter === k ? 'on' : ''}" data-f="${k}">${k} · ${c(k)}</button>`).join('');
   $$('#swf .chip').forEach(b => b.onclick = () => { wFilter = b.dataset.f; renderSwaps(); });
   const list = W.filter(s => wFilter === 'all' || s.status === wFilter);
   const link = (u, l) => /^https?:\/\//.test(u || '') ? `<a href="${esc(u)}" target="_blank" rel="noopener">${l} ↗</a>` : '';
   $('#swapList').innerHTML = list.map(s => {
-    const mail = `mailto:${encodeURIComponent(s.email)}?subject=${encodeURIComponent('Newsletter swap: ' + s.book_title)}&body=${encodeURIComponent(`Hi ${s.author_name}!\n\nThank you for the swap request. I'd love to feature ${s.book_title} in my ${s.month} letter. Could you share Call It a Let with your readers the same month?\n\nBook link: ${SITE}\n\nwith love,\nMae`)}`;
+    const mail = `mailto:${encodeURIComponent(s.email)}?subject=${encodeURIComponent('Newsletter swap: ' + s.book_title)}&body=${encodeURIComponent(`Hi ${s.author_name}!\n\nThank you for the swap request. I'd love to feature ${s.book_title} in one of my next letter. Could you share Call It a Let with your readers the same month?\n\nBook link: ${SITE}\n\nwith love,\nMae`)}`;
     return `<div class="sc"><span class="tag st ${s.status === 'new' ? 'rose' : s.status === 'declined' ? '' : 'sage'}">${s.status}</span>
       <div class="hd"><div class="cv" style="${/^https:\/\//.test(s.cover_url || '') ? `background-image:url('${esc(s.cover_url).replace(/'/g, '')}')` : ''}"></div>
         <div style="min-width:0;padding-right:60px"><h4>${esc(s.book_title)}</h4><small class="muted">by ${esc(s.author_name)}</small>
-        <div class="meta" style="margin-top:6px"><span class="tag">${NL.icon('cal')} ${esc(s.month)}</span>${s.invited ? `<span class="tag dark">${NL.icon('gift')} friend pass</span>` : ''}${s.trope ? `<span class="tag rose">${esc(s.trope)}</span>` : ''}${s.heat ? `<span class="tag">${esc(s.heat)}</span>` : ''}${s.list_size ? `<span class="tag sage">${Number(s.list_size).toLocaleString()} readers</span>` : ''}</div></div></div>
+        <div class="meta" style="margin-top:6px">${s.invited ? `<span class="tag dark">${NL.icon('gift')} friend pass</span>` : ''}${s.trope ? `<span class="tag rose">${esc(s.trope)}</span>` : ''}${s.heat ? `<span class="tag">${esc(s.heat)}</span>` : ''}${s.list_size ? `<span class="tag sage">${Number(s.list_size).toLocaleString()} readers</span>` : ''}</div></div></div>
       ${s.blurb ? `<p style="margin:0;font-size:14px">${esc(s.blurb)}</p>` : ''}${s.notes ? `<p class="muted" style="margin:0;font-size:13px">note: ${esc(s.notes)}</p>` : ''}
       <div class="links">${link(s.where_to_buy, 'buy')}${link(s.newsletter_link, 'their swap link')}${link(s.news_link, 'news')}${s.release_date ? `<span class="tag">out ${fmt(s.release_date + 'T12:00')}</span>` : ''}</div>
       <div class="row" style="gap:6px">

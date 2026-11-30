@@ -22,7 +22,6 @@ window.MAE_NL = {
   },
 
   sendDays: [1, 15],                           // your 2x/month newsletter days
-  swapSlots: 4,                                // swap spots per month on the public swap board (/swap)
   sendHour: 9,                                 // local hour you like letters to go out
 
   popup: {
