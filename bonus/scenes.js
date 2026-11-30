@@ -1,11 +1,12 @@
 /* 𖹭 the secret shelf's deleted scenes, word for word as Mae wrote them.
    Each one: title, sub (the little line under it), fits / heat / cut / note (shown before the scene),
-   adult: true puts it behind an 18+ check. Blank line in body = new paragraph. */
+   adult: true puts it behind an 18+ check. book: which book's shelf it sits on (the book's id). Blank line in body = new paragraph. */
 window.MAE_SCENES = [
  {
   "title": "Ugly on Purpose",
   "num": 1,
   "kind": "scene",
+  "book": "debut",
   "sub": "A Call It a Let deleted scene · Avery · Tucson, summer 2017",
   "fits": "Summer 2017, when they're sixteen, long before Chapter 1. This is the motel pool Avery and Stephen bring up in Chapter 12 and still don't quite talk about.",
   "heat": "Sweet. One kiss. They're sixteen, so that's all you get, and you'll take it.",
@@ -17,6 +18,7 @@ window.MAE_SCENES = [
   "title": "Liquidity",
   "num": 2,
   "kind": "scene",
+  "book": "debut",
   "sub": "A Call It a Let deleted scene · Stephen · London, June 2028",
   "fits": "Chapter 17, the sponsors' dinner in Mayfair. In the book, Avery gives it one sentence: his hand on her knee under a tablecloth while a man from a bank says \"liquidity.\" This is what happened after the sentence ended.",
   "heat": "🌶🌶🌶 Explicit. 18+ only. Two consenting adults, one unlocked door, and a speech happening directly underneath them.",
@@ -29,6 +31,7 @@ window.MAE_SCENES = [
   "title": "Not Rated for Doubles",
   "num": 3,
   "kind": "scene",
+  "book": "debut",
   "sub": "A Call It a Let deleted scene · Madison Kerr · Olympic Village, LA, August 2028",
   "fits": "Chapter 28, the night the Olympic bed breaks. You've heard it from Stephen's side. This is the other side of the wall.",
   "heat": "🌶 Mostly overheard. Very loud. Not her fault.",
@@ -40,6 +43,7 @@ window.MAE_SCENES = [
   "title": "Call a Let",
   "num": 4,
   "kind": "scene",
+  "book": "debut",
   "sub": "A Call It a Let deleted scene · Avery · California, July 2029",
   "fits": "After the Epilogue. The night of the proposal on Court 4. You saw the ace. You saw the sock. This is what happened when the lemon bars ran out and everyone finally went home.",
   "heat": "🌶🌶🌶 Explicit. 18+ only. Engaged adults, a safeword, a headboard, and Avery counting, because of course she is.",
