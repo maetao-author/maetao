@@ -17,7 +17,7 @@ window.MAE_NL = {
     title: "Call It a Let",
     series: "Deuce Series · book one",
     release: "2026-11-30",                      // used for countdowns + "add to calendar"
-    cover: "email/cover.jpg",            // path from the site root
+    cover: "email/call-it-a-let.jpg",            // path from the site root
     buy: [ { label: "Amazon", link: "" }, { label: "Buy direct", link: "" } ]
   },
 
