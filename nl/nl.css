@@ -165,7 +165,8 @@ img{max-width:100%;display:block}
 .popt[disabled]{cursor:default}
 .popt .fill{position:absolute;inset:4px auto 4px 4px;width:0;background:var(--hatch),linear-gradient(180deg,#f7d4d9,var(--pink));border-radius:999px;transition:width 1s var(--ease);z-index:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
 .popt.mine .fill{background:var(--hatch),linear-gradient(180deg,#e4a2ab,var(--rose))}
-.popt span{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px}
+.popt>span{align-items:center;position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px}
+.popt b .heart{display:inline;margin-right:4px}
 .popt b{font-family:var(--head);font-weight:800}
 
 /* ---------- pop-up (soft sheet) ---------- */
@@ -215,7 +216,10 @@ img{max-width:100%;display:block}
 /* countdown bubbles */
 .cd{display:flex;gap:10px;flex-wrap:wrap}
 .cd div{min-width:70px;padding:12px 10px;border-radius:22px;text-align:center;background:var(--paper);box-shadow:var(--sh)}
-.cd b{display:block;font-family:var(--head);font-weight:800;font-size:28px;line-height:1}
+.cd b{display:block;color:var(--ink);font-family:var(--head);font-weight:800;font-size:28px;line-height:1}
+.cd .outnow{min-width:0;padding:12px 20px;background:linear-gradient(180deg,#e4a2ab,var(--rose));box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.45)}
+.cd .outnow b{color:#fffaf7;font-size:24px}
+.cd .outnow span{color:#fff1ee}
 .cd span{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
 
 /* soft list (no hard lines: dotted spacing + tinted rows) */

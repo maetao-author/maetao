@@ -56,7 +56,8 @@
 .popt:hover:not([disabled]){transform:translateX(4px)}
 .popt .fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--pink,#f0c1c7),var(--blush,#fbe3e2));border-radius:999px;transition:width 1s cubic-bezier(.2,1.25,.35,1)}
 .popt.mine .fill{background:linear-gradient(90deg,var(--rose,#d98f97),var(--pink,#f0c1c7))}
-.popt span{position:relative;display:flex;justify-content:space-between;gap:10px}
+.popt>span{align-items:center;position:relative;display:flex;justify-content:space-between;gap:10px}
+.popt b .heart{display:inline;margin-right:4px}
 .popt b{font-family:var(--head,'Bricolage Grotesque',sans-serif);font-weight:800;letter-spacing:-.04em}
 .lab.mt{display:block}
 .spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:mtsp .8s linear infinite}

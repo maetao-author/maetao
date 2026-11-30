@@ -17,7 +17,7 @@
   .perks .tile{width:46px;height:46px;border-radius:16px}
   .joinbox{margin-top:24px}
   .joinbox .f2{margin-bottom:10px}
-  .cover3d{width:150px;aspect-ratio:2/3;border-radius:5px 14px 14px 5px;box-shadow:var(--sh2);transform:rotate(-5deg);transition:transform .5s var(--ease);position:relative;overflow:hidden}
+  .cover3d{width:min(170px,38%);aspect-ratio:2/3;border-radius:5px 14px 14px 5px;box-shadow:var(--sh2);transform:rotate(-5deg);transition:transform .5s var(--ease);position:relative;overflow:hidden}
   .cover3d img{width:100%;height:100%;object-fit:cover}
   .cover3d::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 3%,rgba(255,255,255,.28) 5%,transparent 10%)}
   .cover3d:hover{transform:rotate(0) translateY(-6px)}
@@ -70,8 +70,8 @@
 
   <section class="sec wrap">
     <div class="grid g2">
-      <div class="card dark blobby fadein">
-        <div class="row" style="gap:18px;align-items:flex-start;flex-wrap:nowrap">
+      <div class="card dark blobby fadein" style="display:flex;align-items:center">
+        <div class="row" style="gap:22px;align-items:center;flex-wrap:nowrap;width:100%">
           <div class="cover3d" id="cover" style="flex:0 0 auto"></div>
           <div style="min-width:0">
             <span class="tape cocoa">release day</span>
@@ -143,7 +143,11 @@ $('#bookTitle').textContent = N.book.title; $('#bookSeries').textContent = N.boo
 const rel = new Date(N.book.release + 'T00:00:00');
 function tick() {
   const ms = rel - Date.now();
-  if (ms <= 0) { $('#cd').innerHTML = '<div><b>out</b><span>now 𖹭</span></div>'; return; }
+  if (ms <= 0) {
+    const today = new Date().toDateString() === rel.toDateString();
+    $('#cd').innerHTML = `<div class="outnow"><b>out now</b><span>${today ? 'happy release day 𖹭' : 'go fall for them 𖹭'}</span></div>`;
+    return;
+  }
   const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
   $('#cd').innerHTML = [[d, 'days'], [h, 'hours'], [m, 'mins']].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
 }
@@ -151,7 +155,8 @@ tick(); setInterval(tick, 30000);
 const evt = { title: `${N.book.title} is out!`, date: N.book.release, details: `Release day for ${N.book.title} by Mae Tao 𖹭 ${location.origin}`, uid: 'cial-release' };
 $('#calBtns').innerHTML = rel > Date.now()
   ? `<a class="btn sm rose" target="_blank" rel="noopener" href="${NL.gcal(evt)}">+ Google Calendar</a><a class="btn sm ghost" download="call-it-a-let.ics" href="${NL.ics(evt)}">+ Apple / Outlook</a>`
-  : (N.book.buy || []).filter(b => b.link).map(b => `<a class="btn sm rose" href="${NL.esc(b.link)}">${NL.esc(b.label)}</a>`).join('');
+  : ((N.book.buy || []).filter(b => b.link).map(b => `<a class="btn sm rose" href="${NL.esc(b.link)}">${NL.esc(b.label)}</a>`).join('')
+     || `<a class="btn sm rose" href="${ROOT}#books">see the book →</a>`);
 
 // poll + AMA
 NL.mountPoll($('#pollBox'));
