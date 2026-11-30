@@ -62,7 +62,16 @@
     swapGet: token => live() ? fn('swap', { action: 'get', token }) : Promise.resolve({ ok: true, preview: true, locked: false, swap: { month: new Date().toISOString().slice(0, 7), author_name: 'Jo Rivera', email: 'jo@example.com', book_title: 'Love, Set, Match', trope: 'fake dating', heat: 'steamy', blurb: 'A fake engagement at Wimbledon. What could go wrong?', where_to_buy: 'https://example.com', status: 'approved', invited: true } }),
     swapUpdate: (token, row) => live() ? fn('swap', { action: 'update', token, row }) : Promise.resolve({ ok: true }),
     swapDelete: token => live() ? fn('swap', { action: 'delete', token }) : Promise.resolve({ ok: true }),
-    // the public swap board: pen name, book and progress only (supabase/migrations/0006_swap_board.sql)
+    // the public swap board: pen name, book, cover and progress only (supabase/migrations/0006_swap_board.sql)
+    // a book cover from the swap form: goes to the public "swap-covers" bucket (supabase/migrations/0007_swap_covers.sql), returns its link
+    async uploadCover(blob) {
+      if (!live()) return null;
+      const path = 'covers/' + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('') + '.jpg';
+      const r = await fetch(`${base()}/storage/v1/object/swap-covers/${path}`, { method: 'POST', body: blob,
+        headers: { apikey: N.anonKey, Authorization: 'Bearer ' + N.anonKey, 'Content-Type': 'image/jpeg', 'cache-control': 'max-age=31536000' } });
+      if (!r.ok) throw new Error(r.status === 404 || r.status === 400 ? 'Cover uploads aren’t switched on yet. Paste a cover link instead?' : 'Couldn’t upload your cover. Try again in a moment?');
+      return `${base()}/storage/v1/object/public/swap-covers/${path}`;
+    },
     async swapBoard() { if (!live()) return null; return rest('rpc/swap_board', { method: 'POST', body: '{}', headers: { Prefer: '' } }); },
     async readerCount() {
       if (!live()) return null;
