@@ -56,3 +56,14 @@ The key is already in `giphyKey`. To use a different one: **developers.giphy.com
 Firebase stays only for push notifications when someone @mentions a reader. That part isn't built yet: it needs a Firebase project for the notification keys and a small Supabase function to send them.
 
 **Moderating:** as Mae you can delete any post, reply or chat message, pin posts, and mark ideas as *thinking about it*, *planned* or *done*.
+
+## Paperback orders from you (Philippines only)
+
+The **order a paperback** counter on the books page lets readers in the Philippines drop copies in a tote, enter their address, pay by scanning your InstaPay QR (`shop/pay-qr.png`, restyled without your name or account number), and send the reference number or a receipt screenshot. Orders appear on your desk at `/admin` → **orders**, with the stats on the overview.
+
+**One-time switch-on (2 minutes):** Supabase → **SQL Editor** → New query → paste all of `supabase/migrations/0005_orders.sql` → **Run**. Until you do, readers who try to check out see a message asking them to message you on Instagram instead.
+
+- Price, which books, and an optional shipping time are in the `shop` block of the settings in `index.html`.
+- On your desk: **payment received ✓** once the money is in your bank app, then **mark shipped** (with a tracking number if you have one). **copy address** copies it ready for the courier.
+- Payment screenshots are private: only you can open them from the desk.
+- Note: banks show the account holder's registered name to the person paying after they scan any bank QR. That comes from the bank and can't be hidden.

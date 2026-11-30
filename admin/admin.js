@@ -13,8 +13,18 @@ const ls = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?
 
 /* ================= data ================= */
 let sb = null, session = null;
-const D = { subscribers: [], issues: [], swaps: [], polls: [], ama_questions: [], reminders: [], newsletter_sends: [], swap_invites: [] };
+const D = { subscribers: [], issues: [], swaps: [], polls: [], ama_questions: [], reminders: [], newsletter_sends: [], swap_invites: [], orders: [] };
+let ordersErr = '';   // set when the orders table isn't in the database yet (supabase/migrations/0005_orders.sql)
 
+function demoOrders(now) {
+  const who = [['Bea Santos', 'Cebu City', 'Cebu'], ['Lia Cruz', 'Quezon City', 'Metro Manila'], ['Joy Ramos', 'Davao City', 'Davao del Sur'], ['Nina Reyes', 'Iloilo City', 'Iloilo'], ['Pia Lim', 'Baguio', 'Benguet'], ['Cass Tan', 'Makati', 'Metro Manila'], ['Tess Go', 'Bacolod', 'Negros Occidental']];
+  const st = ['new', 'new', 'paid', 'shipped', 'shipped', 'shipped', 'cancelled', 'shipped', 'paid'];
+  return Array.from({ length: 9 }, (_, i) => { const [name, city, province] = who[i % who.length], q = i % 4 === 1 ? 2 : 1;
+    return { id: 'o' + i, code: 'MT-' + ['7K3QF', 'H6J5D', 'P2WXA', 'Z9MRT', 'C4LNB', 'Q8VDE', 'T5GHU', 'N3YKS', 'B7FRW'][i], name, phone: '0917 123 45' + String(10 + i), email: i % 3 ? null : name.split(' ')[0].toLowerCase() + '@example.com',
+      address: `${12 + i} Mango St, Brgy Lahug`, city, province, zip: '6000', notes: i === 0 ? 'please sign it to Bea ♡' : null,
+      items: [{ book: 'debut', title: N.book.title, qty: q, price: 300 }], copies: q, total: q * 300, pay_ref: '10' + (2345678901 + i * 7), receipt: i % 2 ? null : 'orders/demo.jpg',
+      status: st[i], tracking: st[i] === 'shipped' ? 'JNT ' + (880001234 + i) : null, created_at: new Date(now - (i * 4.5 + .3) * day).toISOString() }; });
+}
 function demoData() {
   const now = Date.now(), src = ['tiktok', 'instagram', 'popup', 'newsletter-page', 'threads', 'home'], names = ['Bea', 'Lia', 'Cass', 'Joy', 'Nina', 'Pia', 'Ria', 'Tess', '', ''];
   const subs = Array.from({ length: 64 }, (_, i) => ({ id: 's' + i, email: `reader${i}@example.com`, first_name: names[i % 10], source: src[i % 6],
@@ -29,13 +39,14 @@ function demoData() {
     ama_questions: [{ id: 'q1', question: 'Will we get a book about Stephen’s sister?', name: 'Bea', answered: false, created_at: new Date(now - 2 * day).toISOString() }],
     reminders: [{ id: 'r1', title: 'cover reveal for book two', due_at: new Date(now + 4 * day).toISOString(), kind: 'promo', done: false }],
     newsletter_sends: [{ id: 'n1', subject: 'release week is here 𖹭', recipient_count: 51, sent_at: new Date(now - 9 * day).toISOString() }],
+    orders: demoOrders(now),
     swap_invites: [{ code: 'JO-LOVE-27', label: 'Jo Rivera (co-author)', uses: 1, max_uses: null, active: true, created_at: new Date(now - 5 * day).toISOString() }]
   };
 }
 
 const api = {
   async load() {
-    if (DEMO) { Object.assign(D, ls.get('mt.demo', null) || demoData()); return; }
+    if (DEMO) { Object.assign(D, ls.get('mt.demo', null) || demoData()); if (!Array.isArray(D.orders)) D.orders = demoOrders(Date.now()); return; }
     const q = (t, sel = '*', order = 'created_at') => sb.from(t).select(sel).order(order, { ascending: false }).limit(5000);
     const res = await Promise.all([
       q('subscribers', 'id,email,first_name,status,source,created_at,confirmed_at,unsub_reason'), q('issues'), q('swaps'), q('polls'),
@@ -43,6 +54,9 @@ const api = {
     ['subscribers', 'issues', 'swaps', 'polls', 'ama_questions', 'reminders', 'newsletter_sends', 'swap_invites'].forEach((k, i) => {
       if (res[i].error) throw res[i].error; D[k] = res[i].data;
     });
+    // orders load on their own, so the rest of the desk still works before the orders table exists
+    const o = await q('orders');
+    if (o.error) { D.orders = []; ordersErr = o.error.message || 'not set up'; } else { D.orders = o.data; ordersErr = ''; }
   },
   save() { if (DEMO) ls.set('mt.demo', D); },
   async ins(t, row) {
@@ -119,7 +133,7 @@ async function start() {
 let growthBy = 'week';
 document.addEventListener('click', e => { const g = e.target.closest('#gSeg [data-g]'); if (!g || g.dataset.g === growthBy) return;
   growthBy = g.dataset.g; document.querySelectorAll('#gSeg [data-g]').forEach(b => b.classList.toggle('on', b === g)); renderHome(); });
-function renderAll() { renderHome(); renderSubs(); renderSwaps(); renderPasses(); renderPolls(); renderAma(); renderCal(); renderIssuePicker(); }
+function renderAll() { renderHome(); renderOrders(); renderSubs(); renderSwaps(); renderPasses(); renderPolls(); renderAma(); renderCal(); renderIssuePicker(); }
 
 /* ================= nav ================= */
 function go(v) {
@@ -274,8 +288,10 @@ function renderHome() {
     : '<p class="muted">Add <code class="code">?ref=tiktok</code> to links you share and you’ll see it here.</p>';
   const list = reminders(); $('#rems').innerHTML = remHtml(list); wireRems($('#rems'), list);
   $('#todoCount').textContent = `${list.filter(r => r.k === 'warn').length} need you`;
+  homeOrders();
   const badge = (id, n) => { $(id).hidden = !n; $(id).textContent = n; };
   badge('#bHome', list.filter(r => r.k === 'warn').length); badge('#bSwaps', D.swaps.filter(s => s.status === 'new').length); badge('#bAma', D.ama_questions.filter(q => !q.answered).length);
+  badge('#bOrd', D.orders.filter(o => o.status === 'new' || o.status === 'paid').length);
 }
 $('#nuTest') && ($('#nuTest').onclick = () => { go('write'); setTimeout(() => $('#testSend').click(), 300); });
 
@@ -490,6 +506,70 @@ function renderCal() {
   $('#cal').innerHTML = h;
   $$('#cal [data-iss]').forEach(a => a.onclick = e => { e.preventDefault(); openIssue(a.dataset.iss); });
 }
+
+/* ================= paperback orders (Philippines, paid by InstaPay QR) ================= */
+const peso = n => '₱' + Number(n || 0).toLocaleString('en-PH');
+const counted = o => o.status !== 'cancelled';
+function homeOrders() {
+  const O = D.orders, now = Date.now(), ok = O.filter(counted), paid = O.filter(o => o.status === 'paid' || o.status === 'shipped');
+  const copies = ok.reduce((n, o) => n + (o.copies || 0), 0), earned = paid.reduce((n, o) => n + (o.total || 0), 0);
+  const toCheck = O.filter(o => o.status === 'new').length, toShip = O.filter(o => o.status === 'paid').length;
+  const tile = (n, l, c, go) => `<div class="ost ${c}"${go ? ` data-ofil="${go}" tabindex="0" role="button"` : ''}><b>${n}</b><span>${l}</span></div>`;
+  $('#oStats').innerHTML = tile(ok.length, 'orders', 's-pink') + tile(copies, 'copies', 's-peach') + tile(peso(earned), 'paid so far', 's-sage')
+    + tile(toCheck, 'to check payment', 'warn', 'new') + tile(toShip, 'to ship', 'ship', 'paid')
+    + (ordersErr ? `<p class="muted" style="grid-column:1/-1;margin:0">Orders aren't switched on in your database yet. Open <b>setup</b> in orders ↗</p>` : '');
+  const wk = Array.from({ length: 6 }, (_, i) => { const end = now - (5 - i) * 7 * day; return { lab: i === 5 ? 'this wk' : fmt(end - 7 * day), n: ok.filter(o => { const t = new Date(o.created_at).getTime(); return t > end - 7 * day && t <= end; }).reduce((n, o) => n + (o.copies || 0), 0) }; });
+  const m = Math.max(1, ...wk.map(w => w.n));
+  $('#oBars').innerHTML = wk.map((w, i) => `<div class="c ${i === 5 ? 'now' : ''}" style="--h:${Math.round(w.n / m * 72 + 10)}%" tabindex="0" aria-label="${w.lab}: ${w.n} copies"><b>${w.n}</b><i></i><span>${w.lab}</span></div>`).join('');
+}
+let oFilter = 'new';
+const O_LAB = { new: 'check payment', paid: 'paid · to ship', shipped: 'shipped', cancelled: 'cancelled' };
+function renderOrders() {
+  const O = D.orders, c = st => O.filter(o => st === 'all' || o.status === st).length;
+  if (oFilter !== 'all' && !c(oFilter)) oFilter = c('paid') && !c('new') ? 'paid' : c('new') ? 'new' : 'all';
+  $('#oSetup').innerHTML = ordersErr ? `<div class="card blush" style="margin-bottom:16px"><span class="tape">one-time setup</span>
+    <p style="margin:14px 0 6px"><b>Switch on orders in your database</b> (2 minutes): open <a href="https://supabase.com/dashboard/project/_/sql/new" target="_blank" rel="noopener">Supabase → SQL Editor</a>, paste everything from <code class="code">supabase/migrations/0005_orders.sql</code> and press <b>Run</b>. Then reload this page.</p>
+    <small class="muted">until then, readers who try to order see a message asking them to DM you instead · ${esc(ordersErr)}</small></div>` : '';
+  $('#of').innerHTML = ['new', 'paid', 'shipped', 'cancelled', 'all'].map(k => `<button class="chip ${oFilter === k ? 'on' : ''}" data-f="${k}">${k === 'all' ? 'all' : O_LAB[k]} · ${c(k)}</button>`).join('');
+  $$('#of .chip').forEach(b => b.onclick = () => { oFilter = b.dataset.f; renderOrders(); });
+  const q = ($('#oq').value || '').toLowerCase();
+  const list = O.filter(o => (oFilter === 'all' || o.status === oFilter) && (!q || [o.code, o.name, o.city, o.province, o.phone, o.email, o.pay_ref].join(' ').toLowerCase().includes(q)));
+  $('#ordList').innerHTML = list.map(o => {
+    const items = (o.items || []).map(i => `${i.qty} × ${esc(i.title)}`).join(', ');
+    const next = o.status === 'new' ? `<button class="btn xs sage" data-st="paid" data-id="${o.id}">payment received ✓</button>` : o.status === 'paid' ? `<button class="btn xs dark" data-ship="${o.id}">mark shipped</button>` : '';
+    return `<div class="r ord ${o.status}"><div class="av">${o.copies}</div>
+      <div class="main"><b>${esc(o.name)} · <span class="mono">${esc(o.code)}</span></b>
+        <small>${fmt(o.created_at, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} · ${items} · <b>${peso(o.total)}</b>${o.pay_ref ? ` · ref ${esc(o.pay_ref)}` : ''}</small>
+        <div class="oaddr">${esc(o.address)}, ${esc(o.city)}, ${esc(o.province)}${o.zip ? ' ' + esc(o.zip) : ''} · ${esc(o.phone)}${o.email ? ' · ' + esc(o.email) : ''}${o.notes ? `<br><i>“${esc(o.notes)}”</i>` : ''}${o.tracking ? `<br>tracking: ${esc(o.tracking)}` : ''}</div></div>
+      <span class="tag ${o.status === 'new' ? 'rose' : o.status === 'paid' ? 'dark' : o.status === 'shipped' ? 'sage' : ''}">${O_LAB[o.status] || o.status}</span>
+      <div class="row" style="gap:6px;flex-wrap:wrap">${o.receipt ? `<button class="btn xs paper" data-rc="${o.id}">🧾 receipt</button>` : ''}<button class="btn xs paper" data-cp="${o.id}">copy address</button>${next}
+        ${o.status !== 'cancelled' && o.status !== 'shipped' ? `<button class="btn xs ghost" data-st="cancelled" data-id="${o.id}">cancel</button>` : ''}${o.status === 'cancelled' ? `<button class="btn xs ghost" data-st="new" data-id="${o.id}">restore</button>` : ''}</div></div>`;
+  }).join('') || `<p class="muted">${O.length ? 'nothing here 𖹭' : 'no orders yet. They show up here the moment a reader checks out 𖹭'}</p>`;
+  const find = id => D.orders.find(o => o.id === id);
+  const set = async (id, patch, msg) => { try { await api.upd('orders', id, patch); NL.toast(msg); renderOrders(); renderHome(); } catch (e) { oops(e); } };
+  $$('#ordList [data-st]').forEach(b => b.onclick = () => {
+    if (b.dataset.st === 'cancelled' && !confirm('Cancel this order? (Refund the reader yourself if they already paid.)')) return;
+    set(b.dataset.id, { status: b.dataset.st }, { paid: 'marked as paid 𖹭 ready to ship', cancelled: 'order cancelled', new: 'order restored' }[b.dataset.st]);
+  });
+  $$('#ordList [data-ship]').forEach(b => b.onclick = () => { const t = prompt('Tracking number (optional):', ''); if (t === null) return; set(b.dataset.ship, { status: 'shipped', tracking: t.trim() || null }, 'marked as shipped 𖹭'); });
+  $$('#ordList [data-cp]').forEach(b => b.onclick = () => { const o = find(b.dataset.cp);
+    navigator.clipboard.writeText(`${o.name}\n${o.phone}\n${o.address}\n${o.city}, ${o.province}${o.zip ? ' ' + o.zip : ''}\nPhilippines`).then(() => NL.toast('address copied 𖹭'), () => NL.toast('couldn’t copy')); });
+  $$('#ordList [data-rc]').forEach(b => b.onclick = async () => { const o = find(b.dataset.rc);
+    if (DEMO) return NL.toast('preview: receipts open here once you’re live');
+    const w = window.open('', '_blank');
+    const { data, error } = await sb.storage.from('receipts').createSignedUrl(o.receipt, 600);
+    if (error) { w && w.close(); return oops(error); }
+    if (w) w.location = data.signedUrl; else location.href = data.signedUrl; });
+}
+$('#oq').oninput = () => renderOrders();
+document.addEventListener('click', e => { const t = e.target.closest('[data-ofil]'); if (!t) return; oFilter = t.dataset.ofil; renderOrders(); go('orders'); });
+document.addEventListener('keydown', e => { const t = e.target.closest && e.target.closest('[data-ofil]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); t.click(); } });
+$('#ocsv').onclick = () => {
+  const rows = [['order', 'date', 'status', 'name', 'phone', 'email', 'address', 'city', 'province', 'zip', 'items', 'copies', 'total_php', 'reference', 'tracking', 'notes']]
+    .concat(D.orders.map(o => [o.code, o.created_at, o.status, o.name, o.phone, o.email || '', o.address, o.city, o.province, o.zip || '', (o.items || []).map(i => i.qty + ' x ' + i.title).join('; '), o.copies, o.total, o.pay_ref || '', o.tracking || '', o.notes || '']));
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""').replace(/^[=+\-@]/, "'$&")}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `orders-${iso(Date.now())}.csv`; a.click();
+};
 
 /* ================= readers ================= */
 let sFilter = 'confirmed';

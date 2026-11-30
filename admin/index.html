@@ -7,7 +7,7 @@
 <title>mae's desk 𖹭 newsletter</title>
 <link rel="icon" type="image/svg+xml" href="../nl/heart-hollow.svg">
 <link rel="stylesheet" href="../nl/nl.css?v=1130">
-<link rel="stylesheet" href="admin.css?v=1130c">
+<link rel="stylesheet" href="admin.css?v=1130d">
 </head>
 <body>
 
@@ -40,6 +40,7 @@
       <button data-v="subs"><span class="ni"><svg class="i" aria-hidden="true"><use href="#i-readers"/></svg></span>readers</button>
       <button data-v="swaps"><span class="ni"><img src="../nl/icons/swap.svg" alt=""></span>swaps <span class="badge" id="bSwaps" hidden></span></button>
       <button data-v="polls"><span class="ni"><svg class="i" aria-hidden="true"><use href="#i-poll"/></svg></span>polls</button>
+      <button data-v="orders"><span class="ni"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span>orders <span class="badge" id="bOrd" hidden></span></button>
       <button data-v="ama"><span class="ni"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>questions <span class="badge" id="bAma" hidden></span></button>
       <button data-v="setup"><span class="ni"><svg class="i" aria-hidden="true"><use href="#i-flower"/></svg></span>setup</button>
     </nav>
@@ -91,6 +92,15 @@
         </div>
         <div class="card"><div class="row" style="justify-content:space-between"><b class="h3" style="font-size:20px">to do</b><span class="lab" id="todoCount"></span></div><div class="rems" id="rems" style="margin-top:14px"></div></div>
         <div class="card"><b class="h3" style="font-size:20px">where readers come from</b><div class="meter" id="meter" style="margin-top:16px"></div></div>
+      </div>
+
+      <div class="card ordcard">
+        <div class="row" style="justify-content:space-between;gap:8px"><b class="h3" style="font-size:20px">paperback orders <span class="lab">· Philippines</span></b>
+          <button class="gopen" data-go="orders" aria-label="see all orders" title="see all orders">↗</button></div>
+        <div class="ordgrid">
+          <div class="ostats" id="oStats"></div>
+          <div><div class="lab">copies ordered per week</div><div class="caps" id="oBars"></div></div>
+        </div>
       </div>
     </section>
 
@@ -154,6 +164,15 @@
         <div class="row"><input class="inp search" id="sq" placeholder="search email or name…" aria-label="search readers"><button class="btn sm paper" id="csv"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> export CSV</button></div></div>
       <div class="chips" id="sf" style="margin-bottom:14px"></div>
       <div class="rows" id="subList"></div>
+    </section>
+
+    <!-- orders -->
+    <section class="view" data-view="orders">
+      <div class="ph"><div><div class="lab">paperbacks straight from you · Philippines only · only you can see this</div><h1 class="h2">paperback <em>orders</em></h1></div>
+        <div class="row"><input class="inp search" id="oq" placeholder="search name, order no., city…" aria-label="search orders"><button class="btn sm paper" id="ocsv"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> export CSV</button></div></div>
+      <div id="oSetup"></div>
+      <div class="chips" id="of" style="margin-bottom:14px"></div>
+      <div class="rows" id="ordList"></div>
     </section>
 
     <!-- swaps -->
@@ -221,6 +240,6 @@
 
 <script src="../nl/config.js?v=1130"></script>
 <script src="../nl/nl.js?v=1130"></script>
-<script type="module" src="admin.js?v=1130c"></script>
+<script type="module" src="admin.js?v=1130d"></script>
 </body>
 </html>

@@ -254,3 +254,24 @@ body{background-attachment:fixed}
 .spamck.warn{background:linear-gradient(165deg,#fdf0f1,var(--blush));color:#6b3b44}
 .spamck.ok{background:linear-gradient(165deg,#f1f2ea,var(--sage-xl));color:#4f5342}
 .spamck .i{width:18px;height:18px;vertical-align:-4px;margin-right:4px}
+
+/* paperback orders (Philippines): overview card + orders list */
+.ordcard{margin-top:18px}
+.ordgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:end;margin-top:14px}
+.ordgrid .caps{height:140px;margin:10px 0 18px}
+.ostats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ost{border-radius:20px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ost b{font-family:var(--head);font-weight:800;font-size:30px;letter-spacing:-.04em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ost span{font-size:12.5px;font-weight:800;color:var(--ink2)}
+.ost.s-sage span{color:#f2f4ee}
+.ost.warn{background:var(--blush)}.ost.ship{background:var(--cocoa);color:#fff4f1}.ost.ship span{color:#d9c3c7}
+.ost[data-ofil]{cursor:pointer;transition:transform .2s}.ost[data-ofil]:hover{transform:translateY(-2px)}
+.ostats .ost:nth-child(4){grid-column:span 1}
+.r.ord .main b{word-break:normal}
+.r.ord .mono{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--deeprose)}
+.r.ord .oaddr{font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.45}
+.r.ord.cancelled{opacity:.6}
+.r.ord .av{font-size:15px}
+@media (max-width:900px){.ordgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.ostats{grid-template-columns:repeat(2,minmax(0,1fr))}.ost b{font-size:24px}}
+.r.ord .main small b{display:inline;color:var(--ink)}
