@@ -116,6 +116,9 @@ async function start() {
   remindersPopup();
   setInterval(() => { renderHome(); remindersPopup(true); }, 5 * 60 * 1000);
 }
+let growthBy = 'week';
+document.addEventListener('click', e => { const g = e.target.closest('#gSeg [data-g]'); if (!g || g.dataset.g === growthBy) return;
+  growthBy = g.dataset.g; document.querySelectorAll('#gSeg [data-g]').forEach(b => b.classList.toggle('on', b === g)); renderHome(); });
 function renderAll() { renderHome(); renderSubs(); renderSwaps(); renderPasses(); renderPolls(); renderAma(); renderCal(); renderIssuePicker(); }
 
 /* ================= nav ================= */
@@ -249,14 +252,20 @@ function renderHome() {
   $('#sSwap').textContent = sw.length; $('#sSwapTag').textContent = `${D.swaps.filter(s => s.status === 'new').length} new`;
   mini('#m4', Array.from({ length: 6 }, (_, i) => D.swaps.filter(s => inRange(s.created_at, now - (6 - i) * 7 * day, now - (5 - i) * 7 * day)).length));
 
-  // growth capsules: last 8 weeks, this week tall + dark
-  const weeks = Array.from({ length: 8 }, (_, i) => { const end = now - (7 - i) * 7 * day; return { end, n: S.filter(s => live(s) && inRange(s.created_at, end - 7 * day, end)).length }; });
-  const wmax = Math.max(1, ...weeks.map(w => w.n)), cur = weeks[7].n, prev = weeks[6].n;
-  const ch = prev ? Math.round((cur - prev) / prev * 100) : (cur ? 100 : 0);
-  $('#gPct').textContent = (ch >= 0 ? '+' : '') + ch + '%'; $('#gNum').textContent = cur;
-  const hNow = Math.round(cur / wmax * 82 + 12);
-  $('#bars').innerHTML = weeks.map((w, i) => { const hh = Math.round(w.n / wmax * 82 + 12); return `<div class="c ${i === 7 ? 'now' : ''}" style="--h:${hh}%"><b>${w.n}</b><i></i><span>${i === 7 ? 'this wk' : fmt(w.end)}</span></div>`; }).join('')
-    + `<div class="guide" style="bottom:${hNow}%"></div>`;
+  // growth capsules: the last 6 weeks or months, the current one tall + dark, the change pinned to a guide line at its height
+  const span = growthBy;   // 'week' | 'month'
+  const slots = Array.from({ length: 6 }, (_, i) => {
+    if (span === 'week') { const end = now - (5 - i) * 7 * day; return { from: end - 7 * day, end, lab: i === 5 ? 'this wk' : fmt(end - 7 * day) }; }
+    const d0 = new Date(); d0.setDate(1); d0.setHours(0, 0, 0, 0); d0.setMonth(d0.getMonth() - (5 - i));
+    const d1 = new Date(d0); d1.setMonth(d1.getMonth() + 1);
+    return { from: d0.getTime(), end: Math.min(d1.getTime(), now), lab: i === 5 ? 'this mo' : d0.toLocaleDateString('en', { month: 'short' }).toLowerCase() };
+  }).map(w => ({ ...w, n: S.filter(s => live(s) && inRange(s.created_at, w.from, w.end)).length }));
+  const wmax = Math.max(1, ...slots.map(w => w.n)), cur = slots[5].n, prev = slots[4].n;
+  const ch = prev ? Math.round((cur - prev) / prev * 100) : null;   // no "+100%" out of nothing: with an empty last period it just says "new"
+  $('#gNum').textContent = cur; $('#gLbl').textContent = `new readers this ${span}`;
+  const hNow = Math.round(cur / wmax * 72 + 10);
+  $('#bars').innerHTML = slots.map((w, i) => { const hh = Math.round(w.n / wmax * 72 + 10); return `<div class="c ${i === 5 ? 'now' : ''}" style="--h:${hh}%" tabindex="0" aria-label="${w.lab}: ${w.n} new"><b>${w.n}</b><i></i><span>${w.lab}</span></div>`; }).join('')
+    + `<div class="guide" style="bottom:${hNow}%"><span class="pill dark">${ch === null ? (cur ? 'new 𖹭' : '0') : (ch >= 0 ? '+' : '') + ch + '%'}</span></div>`;
 
   // sources
   const src = {}; conf.forEach(s => src[s.source || 'website'] = (src[s.source || 'website'] || 0) + 1);

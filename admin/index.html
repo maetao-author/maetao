@@ -7,7 +7,7 @@
 <title>mae's desk 𖹭 newsletter</title>
 <link rel="icon" type="image/svg+xml" href="../nl/heart-hollow.svg">
 <link rel="stylesheet" href="../nl/nl.css?v=1130">
-<link rel="stylesheet" href="admin.css?v=1130b">
+<link rel="stylesheet" href="admin.css?v=1130c">
 </head>
 <body>
 
@@ -84,9 +84,9 @@
 
       <div class="ov2">
         <div class="card growth">
-          <div class="row" style="justify-content:space-between"><b class="h3" style="font-size:20px">reader growth</b><span class="seg2"><b>weekly</b></span></div>
-          <div class="row" style="align-items:flex-end;gap:12px;margin-top:8px"><span class="pill dark" id="gPct">+0%</span><span class="lab">than last week</span></div>
-          <div class="bignum"><b id="gNum">0</b><span>new readers this week</span></div>
+          <div class="row" style="justify-content:space-between;gap:8px"><b class="h3" style="font-size:20px">reader growth</b>
+            <span class="row" style="gap:6px"><span class="seg2" id="gSeg"><button data-g="week" class="on">weekly</button><button data-g="month">monthly</button></span><button class="gopen" data-go="subs" aria-label="see all readers" title="see all readers">↗</button></span></div>
+          <div class="bignum"><b id="gNum">0</b><span id="gLbl">new readers this week</span></div>
           <div class="caps" id="bars"></div>
         </div>
         <div class="card"><div class="row" style="justify-content:space-between"><b class="h3" style="font-size:20px">to do</b><span class="lab" id="todoCount"></span></div><div class="rems" id="rems" style="margin-top:14px"></div></div>
@@ -221,6 +221,6 @@
 
 <script src="../nl/config.js?v=1130"></script>
 <script src="../nl/nl.js?v=1130"></script>
-<script type="module" src="admin.js?v=1130"></script>
+<script type="module" src="admin.js?v=1130c"></script>
 </body>
 </html>

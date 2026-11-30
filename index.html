@@ -83,7 +83,7 @@ window.MAE_SITE = {
       series: "Deuce Series, book 1", // e.g. "Series name, book 1" if it starts a series. Blank = standalone
       genre: "tennis romance",
       year: "2026",
-      status: "pre-order",           // "out now", "pre-order" or "coming soon"
+      status: "out now",             // "out now", "pre-order" or "coming soon" (flips to "out now" by itself on release day)
       release: "2026-11-30",         // release day: the home tab counts down to it. Delete this line once it's out
       cover: "img:cial-front",       // front cover image: a link, a file name like "cover.jpg", or "img:name". Blank = drawn cover
       spine: "img:cial-spine",       // optional spine image (shown on the mini library shelf). Blank = drawn spine
@@ -308,6 +308,7 @@ section[data-view]:not(#quiz):not(#reviews){padding-top:50px}
 .cdcard .cover.mini{animation:bkfloat 5s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,1.2,.35,1)}
 .cdcard:hover .cover.mini{transform:rotate(2deg) scale(1.05)}
 .anno{position:absolute;z-index:5;pointer-events:none}
+@media (max-width:700px){.anno{display:none}}   /* on phones the note sat on top of the cover */
 @keyframes morph{50%{border-radius:56% 44% 46% 54%/44% 56% 44% 56%;transform:rotate(6deg)}}
 
 /* book covers */
@@ -414,6 +415,10 @@ section[data-view]:not(#quiz):not(#reviews){padding-top:50px}
 .social a{text-decoration:none}
 /* chunky 3D social buttons: they sit on a coloured edge and press down when tapped */
 .social{gap:14px;padding-bottom:8px;align-items:center}
+/* the 3D social buttons line up in an even grid (same width, same height) instead of ragged rows */
+.social:has(.soc3d){display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:16px 14px;max-width:560px}
+.social .soc3d{width:100%;box-sizing:border-box;min-width:0}.social .soc3d .tx{min-width:0}.social .soc3d small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.social>.btn{grid-column:1/-1;justify-self:start}
 .soc3d{--f:var(--rose);--e:#b4636e;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:18px;text-decoration:none;color:#fff;
   background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--f);
   box-shadow:0 6px 0 var(--e),0 12px 18px -6px rgba(80,40,50,.45),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.1);
@@ -797,6 +802,7 @@ body.t-night .cdcard{background:linear-gradient(135deg,var(--paper),var(--glow))
 body.t-night .h1 em,body.t-night .h2 em{color:var(--pink)}
 body.t-night .toast{background:#fbeee9;color:#2f2427}
 #themer{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;gap:6px;align-items:center;background:var(--paper);border-radius:99px;padding:6px;box-shadow:var(--sh2)}
+body:has(.mt-nudge.open) #themer{opacity:0;pointer-events:none}   /* the newsletter nudge sits in the same corner: hide the theme dots while it's up */
 #themer button{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.8,.5,1);font-size:14px;display:grid;place-items:center}
 #themer button:hover{transform:scale(1.15)}
 #themer button.on{box-shadow:0 0 0 2.5px var(--paper),0 0 0 4.5px var(--rose)}
@@ -921,7 +927,7 @@ footer::before{content:'';display:block;height:10px;max-width:260px;margin:0 aut
 .lib-wall{position:absolute;left:-30px;right:-30px;top:-40px;bottom:30px;transform:translateZ(-175px);border-radius:18px;
   background:radial-gradient(120% 90% at 50% 0%,#fbe7ea,#f1d3d8 60%,#e6c2c9);box-shadow:inset 0 -40px 60px -30px rgba(110,60,72,.35)}
 .lib-wall::after{content:'';position:absolute;inset:0;border-radius:18px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 2px,transparent 2px 46px)}
-.lib-plank{position:absolute;left:-30px;right:-30px;bottom:12px;height:22px;transform-style:preserve-3d}
+.lib-plank{position:absolute;left:-8px;right:-8px;bottom:12px;height:22px;transform-style:preserve-3d}
 .lib-plank .pt{position:absolute;left:0;right:0;bottom:22px;height:190px;transform-origin:bottom center;transform:rotateX(90deg);
   background:linear-gradient(180deg,#e7b3bd,#f2c6ce 70%,#f6d2d8);box-shadow:inset 0 30px 40px -20px rgba(110,60,72,.35)}
 .lib-plank .pf{position:absolute;inset:0;border-radius:4px;background:var(--candy);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -5px 0 rgba(0,0,0,.08),0 22px 30px -14px rgba(110,60,72,.6)}
@@ -1004,11 +1010,13 @@ body.t-sage .lib-wall{background:radial-gradient(120% 90% at 50% 0%,#eef1e8,#dfe
 .lib-lamp .shade{position:absolute;left:8px;top:60px;width:54px;height:34px;background:linear-gradient(90deg,#c66a77,#f0c1c7 45%,#d98f97);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-radius:6px 6px 0 0}
 .lib-lamp .shade::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(0,0,0,.15)}
 .lib-lamp .bulb{position:absolute;left:25px;top:88px;width:20px;height:12px;border-radius:0 0 12px 12px;background:#efe6dc;transition:background .3s,box-shadow .3s}
-.lib-glow{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .8s;border-radius:18px;mix-blend-mode:screen;
-  background:radial-gradient(38% 46% at calc(78% - 0px) 32%,rgba(255,200,130,.55),rgba(255,170,120,.22) 55%,transparent 75%),
-    conic-gradient(from 160deg at 78% 22%,transparent 0deg,rgba(255,214,150,.22) 14deg,rgba(255,214,150,.22) 40deg,transparent 54deg)}
-.lib-scene.lamp-on .lib-glow{opacity:.75}
-body.t-night .lib-scene.lamp-on .lib-glow{opacity:1}
+/* the lamp's light is painted onto the back wall itself, so it stays inside the shelf (it used to be a flat overlay that spilled past the edges) */
+.lib-glow{display:none}
+.lib-wall::before{content:'';position:absolute;inset:0;border-radius:18px;pointer-events:none;z-index:1;opacity:0;transition:opacity .8s;
+  background:radial-gradient(26% 62% at var(--lx,79%) 16%,rgba(255,200,130,.5),rgba(255,170,120,.18) 55%,transparent 78%),
+    conic-gradient(from 157deg at var(--lx,79%) 14%,transparent 0deg,rgba(255,214,150,.2) 12deg,rgba(255,214,150,.2) 34deg,transparent 46deg)}
+.lib-scene.lamp-on .lib-wall::before{opacity:.8}
+body.t-night .lib-scene.lamp-on .lib-wall::before{opacity:1}
 .lib-scene.lamp-on .lib-lamp .bulb{background:#fff4cf;box-shadow:0 0 14px 6px rgba(255,220,150,.9),0 10px 40px 14px rgba(255,190,120,.5)}
 body.t-night .lib-scene:not(.lamp-on) .lib-room{filter:brightness(.72)}
 .lib-room{transition:transform .6s cubic-bezier(.2,.8,.3,1),filter .8s}
@@ -1046,7 +1054,7 @@ body.t-night .lib-scene:not(.lamp-on) .lib-room{filter:brightness(.72)}
 .rclose{position:absolute;top:10px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:var(--cocoa);color:#fff4f1;font-size:18px;cursor:pointer;z-index:2}
 @media (max-width:700px){.lib-room{height:300px;transform:rotateX(-4deg) scale(.82)}.lib-scene{padding-top:40px}
   .lib-deco{margin:0 2px;transform:translateZ(-60px) scale(.7)}.lib-deco.img{transform:translateZ(-40px) scale(.82);margin:0 -4px}.lib-deco.emo{font-size:30px}
-  .lib-lamp{right:8%;scale:.8}
+  .lib-lamp{right:8%;scale:.8}.lib-wall{--lx:86%}
   .rstage{scale:.72}}
 /* ← back button */
 .backbtn{display:inline-flex;align-items:center;gap:8px;grid-column:1/-1;justify-self:start;align-self:start;width:max-content;height:auto;border:0;cursor:pointer;margin:0 0 16px;padding:8px 16px 8px 10px;border-radius:999px;background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:800;font-size:13.5px;box-shadow:var(--sh);transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .25s}
@@ -1105,7 +1113,8 @@ body.t-night .env .ins{background:#7c5a60}body.t-night .env .pocket{background:#
 .lpaper .lnav button{border:0;background:none;font:inherit;color:var(--deeprose);cursor:pointer;padding:4px}
 .lpaper .lnav button[disabled]{visibility:hidden}
 @media (max-width:600px){.lpaper{padding:40px 22px 34px 44px;background-image:linear-gradient(90deg,transparent 30px,rgba(217,143,151,.55) 30px 32px,transparent 32px),repeating-linear-gradient(180deg,transparent 0 33px,rgba(150,170,200,.28) 33px 34px)}
-  .lpaper .lbody{font-size:23px}.env .pm{display:none}}
+  .lpaper .lbody{font-size:23px}.env .pm{display:none}
+  .env{height:212px}.env .addr{font-size:20px;right:74px}.env .addr small{font-size:9.5px}}   /* taller envelope on phones so the wax seal doesn't sit on the title */
 
 /* 7 · opening screen */
 #splash{position:fixed;inset:0;z-index:300;background:var(--cream);display:grid;place-items:center;animation:spOut .5s ease 1.5s forwards}
@@ -1125,7 +1134,7 @@ body.t-night .env .ins{background:#7c5a60}body.t-night .env .pocket{background:#
   .links{display:none;position:absolute;top:calc(100% + 8px);left:24px;right:24px;flex-direction:column;background:var(--paper);border-radius:24px;padding:10px;box-shadow:var(--sh2)}
   .links.open{display:flex}
   .burger{display:block}
-  .hero,.about,.quiz,.news,.two,.contact,.mgrid,.comm{grid-template-columns:1fr}
+  .hero,.about,.quiz,.news,.two,.contact,.mgrid,.comm{grid-template-columns:minmax(0,1fr)}   /* minmax: long rows can't push the card wider than the phone */
   .comm aside{position:static}
   .solo{grid-template-columns:1fr;padding:28px;gap:26px}
   #themer{left:10px;bottom:10px;padding:4px}
@@ -1389,6 +1398,8 @@ document.body.className = (localStorage.getItem('mt.theme') || 't-candy') + (loc
 
 <script>
 const S = window.MAE_SITE;
+// release day: a pre-order / coming-soon book becomes "out now" by itself once its release date arrives
+(S.books || []).forEach(b => { if (b.release && b.status !== 'out now' && Date.now() >= new Date(b.release + 'T00:00:00').getTime()) b.status = 'out now'; });
 // pictures saved inside this file, so the site works even as a single downloaded file
 const IMGS = window.MAE_IMAGES || {};
 const imgSrc = u => (typeof u === 'string' && u.startsWith('img:') && /^data:image\/(jpeg|png|webp);base64,/.test(IMGS[u.slice(4)] || '')) ? IMGS[u.slice(4)] : safeUrl(u);
@@ -1688,7 +1699,7 @@ const SOC_ICON = {
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/>',
   tiktok: '<path d="M14 3v11.6a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14 3c.5 2.7 2.4 4.5 5.2 4.7"/>',
   threads: '<path d="M16.2 11.4c-.4-2.4-2-3.5-4.1-3.5-2.4 0-3.9 1.6-3.9 3.6 0 1.9 1.4 3.2 3.4 3.2 2.6 0 4.1-2 4.1-5.2 0-.9 0 2.3 0 3 0 1.8 1.1 2.8 2.4 2.8 1.6 0 2.4-1.7 2.4-4.3C20.5 6.4 17 3 12 3a9 9 0 1 0 5.3 16.3"/>',
-  goodreads: '<path d="M7 4h7a4 4 0 0 1 0 8H7zM7 12h8a4 4 0 0 1 0 8H7z"/>',
+  goodreads: '<circle cx="11.5" cy="10" r="4.5"/><path d="M16 5.5v9.5a5 5 0 0 1-9.2 2.7"/>',
   amazon: '<path d="M4 15c4.5 3 11.5 3 16 0M17 13.5l3 1.5-1 3"/>',
   youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>'
 };

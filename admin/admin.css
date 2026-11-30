@@ -202,9 +202,12 @@ body{background-attachment:fixed}
 .s-sage .mini i{background:rgba(255,255,255,.35)}.s-sage .mini i:last-child{background:rgba(255,255,255,.85)}
 
 /* growth: hatched capsules + a tall dark capsule for this week */
-.seg2{background:var(--soft);border-radius:999px;padding:4px}.seg2 b{display:inline-block;background:var(--paper);border-radius:999px;padding:5px 12px;font-size:12px;box-shadow:var(--d3)}
+.seg2{background:var(--soft);border-radius:999px;padding:4px;display:inline-flex;gap:2px}
+.seg2 b,.seg2 button{display:inline-block;border:0;background:none;border-radius:999px;padding:5px 12px;font:800 12px var(--body);color:var(--ink2);cursor:pointer}
+.seg2 b,.seg2 button.on{background:var(--paper);color:var(--ink);box-shadow:var(--d3)}
+.gopen{width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);color:var(--ink2);font-weight:800;cursor:pointer}.gopen:hover{background:var(--paper);box-shadow:var(--d3)}
 .bignum{margin-top:10px}.bignum b{font-family:var(--head);font-weight:800;font-size:56px;letter-spacing:-.06em;line-height:.9;display:block}.bignum span{font-size:13px;color:var(--ink2);font-weight:800}
-.caps{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;align-items:end;height:170px;margin:18px 0 22px}
+.caps{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:170px;margin:18px 0 22px}
 .caps .c{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
 .caps .c i{display:block;width:min(46px,100%);height:var(--h);min-height:26px;border-radius:999px;
   background:repeating-linear-gradient(-45deg,rgba(255,255,255,.75) 0 4px,transparent 4px 9px),linear-gradient(180deg,#f6d6db,#efc0c8);
@@ -213,8 +216,15 @@ body{background-attachment:fixed}
 .caps .c.now::before{content:'';position:absolute;left:50%;transform:translate(-50%,-50%);bottom:var(--h);width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px var(--paper),0 4px 8px rgba(110,60,72,.4);z-index:2}
 .caps .c span{position:absolute;bottom:-20px;font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap}
 .caps .c b{position:absolute;font-size:11px;color:var(--ink2);bottom:calc(var(--h) + 8px)}
-.caps .c.now b{bottom:calc(var(--h) + 18px)}
+.caps .c.now b{bottom:calc(var(--h) + 16px);font-weight:800;color:var(--ink)}
 .caps .guide{position:absolute;left:0;right:0;border-top:2px dashed rgba(110,60,72,.25);pointer-events:none}
+.caps .guide .pill{position:absolute;left:0;top:0;transform:translateY(-50%);font-size:11px;padding:3px 8px}
+.caps{margin-left:0}.caps .c:first-child{z-index:0}
+/* hover a hatched capsule to see its count */
+.caps .c:not(.now) b{opacity:0;transition:opacity .2s}
+.caps .c:not(.now):hover b,.caps .c:not(.now):focus-visible b{opacity:1}
+.caps .c:not(.now):hover i,.caps .c:not(.now):focus-visible i{filter:saturate(1.6) brightness(.97)}
+.caps .c{outline:0;cursor:default}
 @media (max-width:520px){.caps{gap:5px}.caps .c span{font-size:0}.caps .c b{font-size:10px}}
 
 /* to-do rows get icon tiles */
