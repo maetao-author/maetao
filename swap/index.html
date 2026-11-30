@@ -4,7 +4,7 @@
 <title>newsletter swap with Mae Tao 𖹭 book besties</title>
 <link rel="icon" type="image/svg+xml" href="../nl/icons/newsletter.svg">
 <meta name="description" content="Romance authors: request a newsletter swap with Mae Tao.">
-<link rel="stylesheet" href="../nl/nl.css?v=1130">
+<link rel="stylesheet" href="../nl/nl.css?v=1130b">
 <style>
   .sw{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
   @media (max-width:900px){.sw{grid-template-columns:1fr}}
@@ -38,6 +38,48 @@
   .pass small{display:block;line-height:1.35}
   .locked{border-radius:22px;padding:14px 16px;margin-bottom:18px;background:var(--soft);font-weight:700;color:var(--ink2)}
   input[readonly]{opacity:.7}
+  /* the swap board: every spot for the next few months, live from Mae's desk */
+  .board{margin-top:22px}
+  .board .bh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .board .bh .h3{margin:0;font-size:22px}
+  .livedot{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .livedot i{width:8px;height:8px;border-radius:50%;background:#7fae7a;box-shadow:0 0 0 0 rgba(127,174,122,.6);animation:livep 2s infinite}
+  .livedot.off i{background:var(--muted);animation:none}
+  @keyframes livep{70%{box-shadow:0 0 0 8px rgba(127,174,122,0)}100%{box-shadow:0 0 0 0 rgba(127,174,122,0)}}
+  .legend{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}
+  .bmonth{display:grid;grid-template-columns:150px minmax(0,1fr);border-radius:22px;overflow:hidden;background:var(--paper);box-shadow:var(--sh);margin-bottom:12px}
+  .bmonth .mh{background:repeating-linear-gradient(-35deg,#f2a9b8 0 9px,#f7c3cd 9px 18px);color:#5a2232;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .bmonth .mh b{font-family:var(--head);font-weight:800;letter-spacing:-.03em;font-size:21px;line-height:1.05}
+  .bmonth .mh small{font-weight:800;font-size:12px;opacity:.85}
+  .bmonth .rowsb{display:grid}
+  .spot{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1.2fr) 124px;gap:12px;align-items:center;padding:11px 16px;border-bottom:1.5px dashed var(--soft);min-height:52px}
+  .spot:last-child{border-bottom:0}
+  .spot .sn{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .spot .au{font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .spot .bk{font-family:var(--serif);font-style:italic;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+  .spot .st{justify-self:end}
+  .spot.closed .au,.spot.closed .bk{color:var(--muted)}
+  .chipst.closed{background:var(--soft);color:var(--muted)}
+  .spot.fin .au,.spot.fin .bk,.spot.fin .sn{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+  .spot.open .au{font-weight:700;color:var(--muted)}
+  .spot.open{background:repeating-linear-gradient(-45deg,transparent 0 10px,rgba(217,143,151,.06) 10px 20px)}
+  .chipst{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:800;white-space:nowrap;line-height:1.3}
+  .chipst.requested{background:var(--blush);color:#7a3b47}
+  .chipst.booked{background:var(--pink);color:#5a2232}
+  .chipst.sent{background:var(--cocoa);color:#fbe3e2}
+  .chipst.swapped{background:var(--sage-xl);color:#4f5342}
+  .chipst.open{background:transparent;box-shadow:inset 0 0 0 1.5px var(--rose);color:var(--deeprose);cursor:pointer;border:0;font-family:inherit}
+  .chipst.open:hover{background:var(--blush)}
+  .spot.flash{animation:spotin 1.2s var(--ease)}
+  @keyframes spotin{0%{background:var(--blush)}100%{background:transparent}}
+  @media (max-width:640px){
+    .bmonth{grid-template-columns:minmax(0,1fr)}
+    .bmonth .mh{flex-direction:row;justify-content:space-between;align-items:baseline;padding:12px 16px}
+    .spot{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 14px}
+    .spot .sn{display:none}
+    .spot .au{grid-column:1}.spot .bk{grid-column:1;font-size:14.5px}.spot .st{grid-column:2;grid-row:1/3}
+  }
+  @media (prefers-reduced-motion:reduce){.livedot i,.spot.flash{animation:none}}
 </style></head>
 <body>
 <header class="bar"><div class="barin">
@@ -56,6 +98,13 @@
       <div><span class="n">3</span><b>we feature each other</b><small class="muted">same month, fair and friendly</small></div>
     </div>
   </div>
+
+  <section class="card board fadein d1" id="board" aria-live="polite">
+    <div class="bh"><h2 class="h3">the swap <em>board</em></h2><span class="livedot" id="liveDot"><i></i><span id="liveTxt">loading…</span></span></div>
+    <div class="legend"><span class="chipst open" style="cursor:default">open</span><span class="chipst requested">requested</span><span class="chipst booked">booked</span><span class="chipst sent">I sent mine</span><span class="chipst swapped">swapped ♡</span></div>
+    <div id="boardMonths"></div>
+    <small class="muted">Only pen names and book titles show here. Tap an open spot to claim it.</small>
+  </section>
 
   <div class="sw" style="margin-top:22px">
     <form class="card fadein d1" id="swapForm" novalidate>
@@ -105,7 +154,7 @@
       </div>
       <div class="f"><label for="notes">anything else?</label><textarea id="notes" maxlength="600" style="min-height:76px" placeholder="Sale dates, content warnings, a hello 𖹭"></textarea></div>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="check" id="okRow" style="margin:4px 0 16px"><input type="checkbox" id="ok" required><span>I'll feature Mae's book in my newsletter in the same month, and I'm happy for her to email me about this swap.</span></label>
+      <label class="check" id="okRow" style="margin:4px 0 16px"><input type="checkbox" id="ok" required><span>I'll feature Mae's book in my newsletter in the same month, and I'm happy for her to email me about this swap. My pen name and book title can show on the swap board.</span></label>
       <button class="btn rose wide" id="go">add my book 𖹭</button>
       <button class="btn ghost wide" type="button" id="del" hidden style="margin-top:10px">remove my swap</button>
     </form>
@@ -129,7 +178,7 @@
 </main>
 <footer class="nlfoot"><a class="wm" href="../" aria-label="Mae Tao home"><img src="../nl/logo.svg" alt="mae tao" width="140" height="100"></a></footer>
 
-<script src="../nl/config.js?v=1130"></script><script src="../nl/nl.js?v=1130"></script>
+<script src="../nl/config.js?v=1130b"></script><script src="../nl/nl.js?v=1130b"></script>
 <script>
 const $ = s => document.querySelector(s), F = $('#swapForm');
 const nm = new Date(); nm.setMonth(nm.getMonth() + 1); $('#month').value = nm.toISOString().slice(0, 7); $('#month').min = new Date().toISOString().slice(0, 7);
@@ -182,6 +231,50 @@ if (editToken) {
   };
 }
 
+/* ---------- the swap board: refreshes by itself every 30 seconds (and when you come back to the tab) ---------- */
+const SLOTS = Math.max(1, Number((window.MAE_NL || {}).swapSlots) || 4), MONTHS = 3;
+const ym = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+const monthName = k => new Date(k + '-15').toLocaleDateString('en', { month: 'long', year: 'numeric' });
+// this month's spots close once its last letter day has passed (sendDays in nl/config.js)
+const closed = m => { const now = new Date(), days = (window.MAE_NL || {}).sendDays || [1, 15]; return m === ym(now) && now.getDate() > Math.max(...days); };
+const STATE = { requested: 'requested', booked: 'booked', sent: 'I sent mine', swapped: 'swapped ♡' };
+let lastBoard = '', boardTimer;
+function demoBoard(from) {
+  const m = i => { const d = new Date(from + '-15'); d.setMonth(d.getMonth() + i); return ym(d); };
+  return [{ month: m(0), author_name: 'Jo Rivera', book_title: 'Love, Set, Match', state: 'swapped' }, { month: m(0), author_name: 'Sam Lee', book_title: 'Off Side', state: 'sent' },
+    { month: m(0), author_name: 'Ana Cruz', book_title: 'Match Point', state: 'booked' }, { month: m(1), author_name: 'Bea Santos', book_title: 'Deuce Me Once', state: 'requested' }];
+}
+async function loadBoard(first) {
+  const from = ym(new Date());
+  let rows, live = NL.live();
+  try { rows = live ? await NL.swapBoard(from, MONTHS) : demoBoard(from); }
+  catch (e) { $('#liveDot').classList.add('off'); $('#liveTxt').textContent = /swap_board|404|PGRST202/.test(e.message) ? 'board not switched on yet' : 'offline, retrying…'; if (first) drawBoard(from, []); return; }
+  const key = JSON.stringify(rows);
+  $('#liveDot').classList.toggle('off', !live);
+  $('#liveTxt').textContent = live ? 'live · updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'preview with sample spots';
+  if (key === lastBoard) return;
+  const before = lastBoard; lastBoard = key; drawBoard(from, rows || [], !!before);
+}
+function drawBoard(from, rows, changed) {
+  const months = Array.from({ length: MONTHS }, (_, i) => { const d = new Date(from + '-15'); d.setMonth(d.getMonth() + i); return ym(d); });
+  const old = new Set([...document.querySelectorAll('#boardMonths .spot[data-k]')].map(x => x.dataset.k));
+  $('#boardMonths').innerHTML = months.map(m => {
+    const list = rows.filter(r => r.month === m), n = Math.max(SLOTS, list.length), open = Math.max(0, SLOTS - list.length);
+    const spots = Array.from({ length: n }, (_, i) => { const r = list[i];
+      if (!r && closed(m)) return `<div class="spot closed"><span class="sn">spot ${i + 1}</span><span class="au">not taken</span><span class="bk">—</span><span class="chipst closed st">closed</span></div>`;
+      if (!r) return `<div class="spot open"><span class="sn">spot ${i + 1}</span><span class="au">open spot</span><span class="bk">your book here?</span><button class="chipst open st" data-claim="${m}">claim →</button></div>`;
+      const k = m + '|' + r.author_name + '|' + r.book_title + '|' + r.state;
+      return `<div class="spot ${r.state === 'swapped' ? 'fin' : ''}${changed && !old.has(k) ? ' flash' : ''}" data-k="${NL.esc(k)}"><span class="sn">spot ${i + 1}</span><span class="au">${NL.esc(r.author_name)}</span><span class="bk">${NL.esc(r.book_title)}</span><span class="chipst ${r.state} st">${STATE[r.state] || r.state}</span></div>`; }).join('');
+    return `<div class="bmonth"><div class="mh"><b>${monthName(m)}</b><small>${closed(m) ? 'this month is done' : open ? open + ' of ' + SLOTS + ' spots open' : 'all spots taken'}</small></div><div class="rowsb">${spots}</div></div>`;
+  }).join('');
+}
+$('#boardMonths').addEventListener('click', e => { const c = e.target.closest('[data-claim]'); if (!c || editToken) return;
+  $('#month').value = c.dataset.claim; $('#swapForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('#author_name').focus({ preventScroll: true }), 500);
+  NL.toast(monthName(c.dataset.claim) + ' it is 𖹭 tell me about your book'); });
+loadBoard(true);
+boardTimer = setInterval(() => { if (!document.hidden) loadBoard(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadBoard(); });
+
 F.addEventListener('submit', async e => {
   e.preventDefault();
   if (F.website.value) return;
@@ -206,7 +299,7 @@ F.addEventListener('submit', async e => {
       <p class="sub" style="margin:0 auto">${r.approved ? `You're in: <b>${NL.esc(row.book_title)}</b> goes into my ${NL.esc(row.month)} letter automatically.` : `I'll look at it this week.`}
       I sent a private edit link to ${NL.esc(row.email)} so you can change anything before it goes out.${r.preview ? ' <br><small>(preview mode: not saved)</small>' : ''}</p>
       <a class="btn paper" style="margin-top:18px" href="../">see my book</a></div>`;
-    NL.petals(innerWidth / 2, innerHeight / 2, 18);
+    NL.petals(innerWidth / 2, innerHeight / 2, 18); setTimeout(loadBoard, 1500);
   } catch (err) { NL.toast(err.message || 'couldn’t send that, try again in a moment?'); NL.busy(btn, false); }
 });
 </script>

@@ -129,6 +129,22 @@ async function start() {
   renderAll();
   remindersPopup();
   setInterval(() => { renderHome(); remindersPopup(true); }, 5 * 60 * 1000);
+  // live desk: new readers, swaps, orders and questions show up by themselves (every 45 s, and when you come back to the tab)
+  if (!DEMO) { setInterval(() => { if (!document.hidden) refresh(); }, 45000); document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); }); }
+}
+let refreshing = false;
+async function refresh() {
+  if (refreshing || !sb) return; refreshing = true;
+  try {
+    const q = (t, sel = '*', order = 'created_at') => sb.from(t).select(sel).order(order, { ascending: false }).limit(5000);
+    const want = { subscribers: q('subscribers', 'id,email,first_name,status,source,created_at,confirmed_at,unsub_reason'), swaps: q('swaps'), ama_questions: q('ama_questions'),
+      newsletter_sends: q('newsletter_sends', 'id,issue_id,subject,recipient_count,sent_at,is_test', 'sent_at'), orders: q('orders') };
+    const keys = Object.keys(want), res = await Promise.all(Object.values(want));
+    let changed = false;
+    keys.forEach((k, i) => { if (res[i].error) return; if (JSON.stringify(res[i].data) !== JSON.stringify(D[k])) { D[k] = res[i].data; changed = true; } if (k === 'orders') ordersErr = ''; });
+    if (changed) { renderHome(); renderSubs(); renderSwaps(); renderOrders(); renderAma(); renderCal(); }
+  } catch (e) { console.warn('refresh', e); }
+  refreshing = false;
 }
 let growthBy = 'week';
 document.addEventListener('click', e => { const g = e.target.closest('#gSeg [data-g]'); if (!g || g.dataset.g === growthBy) return;
@@ -596,6 +612,11 @@ $('#csv').onclick = () => {
 let wFilter = 'new';
 function renderSwaps() {
   const W = D.swaps, c = st => W.filter(s => st === 'all' || s.status === st).length;
+  // the same spots readers see on the public swap board (/swap)
+  const slots = Math.max(1, Number(N.swapSlots) || 4), now = new Date();
+  $('#swBoard').innerHTML = `<span class="lab">public swap board</span>` + Array.from({ length: 3 }, (_, i) => { const d = new Date(now.getFullYear(), now.getMonth() + i, 15), k = iso(d).slice(0, 7);
+    const taken = W.filter(s => s.month === k && s.status !== 'declined').length;
+    return `<span class="chip ${taken >= slots ? 'on' : ''}">${d.toLocaleDateString('en', { month: 'short' }).toLowerCase()} · ${taken}/${slots} taken</span>`; }).join('') + `<a class="chip" href="../swap/#board" target="_blank" rel="noopener">see it live ↗</a>`;
   $('#swf').innerHTML = ['new', 'approved', 'scheduled', 'sent', 'declined', 'all'].map(k => `<button class="chip ${wFilter === k ? 'on' : ''}" data-f="${k}">${k} · ${c(k)}</button>`).join('');
   $$('#swf .chip').forEach(b => b.onclick = () => { wFilter = b.dataset.f; renderSwaps(); });
   const list = W.filter(s => wFilter === 'all' || s.status === wFilter);
