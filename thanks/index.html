@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>check your inbox 𖹭 Mae Tao</title>
 <link rel="icon" type="image/svg+xml" href="../nl/icons/newsletter.svg"><meta name="robots" content="noindex">
-<link rel="stylesheet" href="../nl/nl.css?v=1130d">
+<link rel="stylesheet" href="../nl/nl.css?v=1205a">
 <style>
   .stage{min-height:calc(100vh - 140px);display:grid;place-items:center;padding:40px 0}
   .fly{animation:fly 3.2s var(--ease) infinite}
@@ -33,8 +33,10 @@
     <p class="lab" id="prev" style="margin-top:16px"></p>
   </div>
 </div></main>
-<script src="../nl/config.js?v=1130d"></script><script src="../nl/nl.js?v=1130d"></script>
+<script src="../nl/config.js?v=1205a"></script><script src="../nl/nl.js?v=1205a"></script>
 <script>
+  // sign-up no longer needs a confirm email: send anyone landing here to the "you're in" page
+  location.replace('../confirmed/' + location.search);
   const e = sessionStorage.getItem('mt.joined');
   if (e) document.getElementById('who').innerHTML = `I just sent a little email to <b>${NL.esc(e)}</b>. Tap the button inside to confirm, and your bonus chapter arrives right after.`;
   if (new URLSearchParams(location.search).get('preview')) document.getElementById('prev').textContent = 'preview mode: the newsletter isn’t connected yet, so no email was sent';

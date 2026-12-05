@@ -272,26 +272,57 @@ function welcomeEmail({ siteUrl, magnetUrl, magnetName, firstName, unsubUrl, add
       <p style="margin:12px 0 10px"><b>Hit reply and tell me your favourite trope.</b> I read every answer, and replying tells your inbox my letters are welcome, so they don't end up in spam or Promotions.</p>
       <p style="margin:0">Two letters a month: book news, polls where you pick what I write next, answers to your questions, and books from my author friends. No spam, ever.</p>`, C.blush) +
     card(`${sticker('the secret shelf', C.pink)}${h('your key is waiting', '#fff4f1')}
-      <div style="color:#d8c4c7"><p style="margin:0 0 14px">Deleted scenes, art and the playlist live on my website's secret shelf, and confirming just unlocked it.</p></div>
+      <div style="color:#d8c4c7"><p style="margin:0 0 14px">Deleted scenes, art and the playlist live on my website's secret shelf, and joining just unlocked it.</p></div>
       ${pill(siteUrl + '/#bonus', 'open the shelf', C.rose)}`, C.cocoa, '#fbeee9');
   return frame({ inner, preheader: `Here's ${magnetName}`, siteUrl, unsubUrl, address });
 }
 
+// ===== welcome.ts =====
+// Welcome a reader: mark them confirmed, add them to the Resend list, and send the
+// welcome email with the bonus chapter (only once per reader).
+// Used by subscribe (instant sign-up) and confirm (old confirm links still in inboxes).
+
+async function welcomeReader(sub: any) {
+  if (sub.status !== 'confirmed') {
+    await db(`subscribers?id=eq.${sub.id}&status=neq.confirmed`, { method: 'PATCH', prefer: 'return=minimal',
+      body: JSON.stringify({ status: 'confirmed', confirmed_at: new Date().toISOString(), unsub_reason: null }) });
+  }
+  if (cfg.mailProvider === 'resend' && sub.resend_state !== 'subscribed') await addToResend(sub).catch((e) => console.error('resend contact', e));
+  if (sub.magnet_delivered) return;
+  // claim the delivery first so a double click can't send two welcome emails
+  const claimed = await db(`subscribers?id=eq.${sub.id}&magnet_delivered=is.false`, { method: 'PATCH',
+    body: JSON.stringify({ magnet_delivered: true }) });
+  if (!claimed.length) return;
+  try {
+    await sendMail({
+      kind: 'welcome', to: sub.email, subscriber_id: sub.id,
+      subject: `you're in! here's ${cfg.magnetName}`,
+      html: welcomeEmail({ siteUrl: cfg.site, magnetUrl: cfg.magnetUrl, magnetName: cfg.magnetName,
+        firstName: sub.first_name, unsubUrl: unsubLink(sub.unsubscribe_token), address: cfg.address }),
+      headers: unsubHeaders(sub.unsubscribe_token),
+    });
+  } catch (e) {
+    await db(`subscribers?id=eq.${sub.id}`, { method: 'PATCH', prefer: 'return=minimal', body: JSON.stringify({ magnet_delivered: false }) });
+    throw e;
+  }
+}
+
 // ===== subscribe =====
 // POST { email, first_name?, source?, website? (honeypot) }
-// Saves the reader as "pending" and sends the double opt-in email.
-
-const RESEND_COOLDOWN_MS = 10 * 60 * 1000;
+// Single opt-in: the reader is on the list straight away and gets the welcome email
+// with the bonus chapter. Returns the chapter link so the website can show it at once.
 
 Deno.serve(async (req) => {
   const pf = preflight(req); if (pf) return pf;
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
   try {
     const b = await req.json().catch(() => ({}));
-    if (b.website) return json({ ok: true });                       // bots fill the hidden field
+    const first_name = String(b.first_name || '').trim().slice(0, 60) || null;
+    // same answer for everyone, so nobody can check who is on the list
+    const done = () => json({ ok: true, first_name, magnet_url: cfg.magnetUrl, magnet_name: cfg.magnetName });
+    if (b.website) return done();                                    // bots fill the hidden field
     const email = String(b.email || '').trim().toLowerCase();
     if (!EMAIL_RE.test(email) || email.length > 254) return json({ error: 'That email doesn’t look quite right.' }, 400);
-    const first_name = String(b.first_name || '').trim().slice(0, 60) || null;
     const source = String(b.source || 'website').replace(/[^\w .:/-]/g, '').slice(0, 60);
 
     const [existing] = await db(`subscribers?email=eq.${encodeURIComponent(email)}&select=*`);
@@ -299,24 +330,14 @@ Deno.serve(async (req) => {
     if (!sub) {
       [sub] = await db('subscribers', { method: 'POST', body: JSON.stringify({ email, first_name, source, status: 'pending' }) });
     } else if (sub.status === 'confirmed') {
-      return json({ ok: true });                                     // never reveal who is on the list
+      return done();
     } else if (sub.status === 'unsubscribed') {
       [sub] = await db(`subscribers?id=eq.${sub.id}`, { method: 'PATCH', body: JSON.stringify({
         status: 'pending', consent_at: new Date().toISOString(), confirm_token: crypto.randomUUID(),
         unsubscribe_token: crypto.randomUUID(), unsubscribed_at: null, source, first_name: first_name || sub.first_name }) });
-    } else if (sub.confirm_sent_at && Date.now() - Date.parse(sub.confirm_sent_at) < RESEND_COOLDOWN_MS) {
-      return json({ ok: true });                                     // already sent one a moment ago
     }
-
-    await sendMail({
-      kind: 'confirm', to: email, subscriber_id: sub.id,
-      subject: 'one tap to confirm',
-      html: confirmEmail({ siteUrl: cfg.site, confirmUrl: `${cfg.site}/confirmed/?t=${sub.confirm_token}`,
-        firstName: sub.first_name, address: cfg.address, magnetName: cfg.magnetName }),
-    });
-    await db(`subscribers?id=eq.${sub.id}`, { method: 'PATCH', prefer: 'return=minimal',
-      body: JSON.stringify({ confirm_sent_at: new Date().toISOString() }) });
-    return json({ ok: true });
+    await welcomeReader(sub);
+    return done();
   } catch (e) {
     console.error(e);
     return json({ error: 'Something went wrong. Please try again in a minute.' }, 500);

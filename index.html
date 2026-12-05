@@ -6,7 +6,7 @@
 <title>Mae Tao · author</title>
 <meta name="description" content="Books, news and letters from author Mae Tao.">
 
-<script src="bonus/scenes.js?v=1130d"></script>
+<script src="bonus/scenes.js?v=1205a"></script>
 <script>
 /* 𖹭 MAE TAO SITE SETTINGS 𖹭
    Everything you need to change lives in this one block.
@@ -1941,7 +1941,7 @@ function addCal(e){
 const isUnlocked = () => localStorage.getItem('mt.unlocked') === '1';
 function subscribe(email, fromEl){
   if (fromEl) { const r = fromEl.getBoundingClientRect(); petals(r.left + r.width / 2, r.top); }
-  // 𖹭 own newsletter (Supabase + Gmail relay, see nl/config.js): double opt-in, the shelf unlocks after confirming
+  // 𖹭 own newsletter (Supabase + Gmail relay, see nl/config.js): instant sign-up, the shelf unlocks right away
   if (window.NL && NL.live() && window.mtSubscribe) {
     window.mtSubscribe(email, '', location.hash.replace('#', '') || 'home').catch(e => toast(e.message));
     return;
@@ -3800,9 +3800,9 @@ route();
 if (/static/.test(location.search)) document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
 </script>
 <!-- 𖹭 newsletter: settings live in nl/config.js -->
-<link rel="stylesheet" href="nl/embed.css?v=1130d">
-<script src="nl/config.js?v=1130d"></script>
-<script src="nl/nl.js?v=1130d"></script>
-<script src="nl/embed.js?v=1130d"></script>
+<link rel="stylesheet" href="nl/embed.css?v=1205a">
+<script src="nl/config.js?v=1205a"></script>
+<script src="nl/nl.js?v=1205a"></script>
+<script src="nl/embed.js?v=1205a"></script>
 </body>
 </html>

@@ -56,7 +56,8 @@
     const r = await NL.subscribe(email, firstName, src);
     store.set('mt.joinedAt', String(Date.now()));
     sessionStorage.setItem('mt.joined', email);
-    location.href = 'thanks/' + (r.preview ? '?preview=1' : '');
+    sessionStorage.setItem('mt.welcome', JSON.stringify(r));        // no confirm step: show the chapter right away
+    location.href = 'confirmed/' + (r.preview ? '?preview=1' : '');
   };
 
   if (P.enabled !== false && !joined() && !snoozed() && !/^#(newsletter|bonus)/.test(location.hash)) {

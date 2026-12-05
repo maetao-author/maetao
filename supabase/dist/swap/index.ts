@@ -272,7 +272,7 @@ function welcomeEmail({ siteUrl, magnetUrl, magnetName, firstName, unsubUrl, add
       <p style="margin:12px 0 10px"><b>Hit reply and tell me your favourite trope.</b> I read every answer, and replying tells your inbox my letters are welcome, so they don't end up in spam or Promotions.</p>
       <p style="margin:0">Two letters a month: book news, polls where you pick what I write next, answers to your questions, and books from my author friends. No spam, ever.</p>`, C.blush) +
     card(`${sticker('the secret shelf', C.pink)}${h('your key is waiting', '#fff4f1')}
-      <div style="color:#d8c4c7"><p style="margin:0 0 14px">Deleted scenes, art and the playlist live on my website's secret shelf, and confirming just unlocked it.</p></div>
+      <div style="color:#d8c4c7"><p style="margin:0 0 14px">Deleted scenes, art and the playlist live on my website's secret shelf, and joining just unlocked it.</p></div>
       ${pill(siteUrl + '/#bonus', 'open the shelf', C.rose)}`, C.cocoa, '#fbeee9');
   return frame({ inner, preheader: `Here's ${magnetName}`, siteUrl, unsubUrl, address });
 }

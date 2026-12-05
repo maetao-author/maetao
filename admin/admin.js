@@ -722,9 +722,8 @@ function setupSetup() {
     'After a month of clean sends, change DMARC to <code>p=quarantine</code>',
     'Optional: Supabase → Auth → SMTP → use Resend so your login emails come from your domain too'];
   const A = [
-    'Sign up on /newsletter → confirmation email arrives',
-    'Click confirm → bonus chapter + welcome email arrive, secret shelf unlocks',
-    'A pending (unconfirmed) test email does NOT get a newsletter',
+    'Sign up on /newsletter → "you\'re in" page shows the chapter, welcome email arrives',
+    'The secret shelf unlocks right after signing up',
     'Unsubscribe link → one click → status shows unsubscribed → no more sends',
     'Gmail’s own “Unsubscribe” button (top of email) also works',
     'Vote in the poll → results update, can’t vote twice from the same browser',
