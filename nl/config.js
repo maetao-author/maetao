@@ -5,7 +5,7 @@
 window.MAE_NL = {
   supabaseUrl: "https://sfpllnkugewuzmxqdwzr.supabase.co",   // maetao-author's Project
   anonKey: "sb_publishable_8bVe37AzF4s_beM7EDXcdA_xplabm14", // publishable key: safe in the browser (RLS protects the data)
-  siteUrl: "https://maetao-author.github.io/maetao",          // change to your own domain once you have one
+  siteUrl: "https://maetao.site",                              // your own domain (Spaceship)
 
   magnet: {
     name: "Stephen's first-date chapter",
