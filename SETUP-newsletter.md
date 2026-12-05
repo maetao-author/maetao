@@ -15,6 +15,13 @@ Setup: script.google.com → New project → paste `apps-script/Code.gs` and `ap
 
 When you buy a domain later, set `MAIL_PROVIDER=resend` and follow the Resend steps below.
 
+### Moving to your own domain (maetao.site, Dec 2026)
+- Website: `https://maetao.site` (GitHub Pages; DNS at Spaceship). Your desk: `https://maetao.site/admin/`.
+- Resend domain `maetao.site` is verified (Tokyo region). DNS at Spaceship: `resend._domainkey` TXT, `rsend` + `send` CNAMEs, `_dmarc` TXT.
+- Sender: `Mae Tao <newsletter@maetao.site>`; replies go to `newsletter@maetao.site`, which Spaceship forwards to mtao.author@gmail.com.
+- Secrets already set: `SITE_URL`, `RESEND_SEGMENT_ID` (segment `newsletter`), `FROM_EMAIL`, `REPLY_TO`.
+- Still to add before switching: `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET`. Then set `MAIL_PROVIDER=resend`.
+
 ### How sending is split with Resend (later, once you have a domain)
 | Email | Sent as | Resend free limit |
 |---|---|---|
