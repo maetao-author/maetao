@@ -62,7 +62,8 @@
 
   if (P.enabled !== false && !joined() && !snoozed() && !/^#(newsletter|bonus)/.test(location.hash)) {
     let shown = false;
-    const show = () => { if (shown || joined() || document.querySelector('.ov')) return; shown = true; window.mtOpenPopup(); };
+    const show = () => { if (shown || joined() || document.querySelector('.ov')) return; if (window.mtBusy && window.mtBusy()) return void setTimeout(show, 6000);   // never interrupt someone mid-game
+      shown = true; window.mtOpenPopup(); };
     setTimeout(show, (P.delaySeconds || 25) * 1000);
     addEventListener('scroll', () => {
       const pct = (scrollY + innerHeight) / document.documentElement.scrollHeight * 100;

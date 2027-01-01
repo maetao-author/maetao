@@ -22,6 +22,15 @@ Read this before building anything new for the site. New work is based on **this
 - Free tools only (GitHub Pages, Supabase, Resend). Two letters a month. Friendly voice, not salesy.
 - Show a **preview** before anything goes live, including what readers see versus what only Mae sees.
 - Readers must never see or reach Mae's login: no links to /admin anywhere public, no pre-filled email on the login.
+- **Lots to touch, never plain** (Mae, January 2027): "really interactive", creative, mostly CSS. The home page is the showpiece; keep the other pages calmer. Everything has to work with a thumb, because Mae looks at the site on a phone.
+- **Photo:** the burgundy blazer studio portrait (`mae-tao.jpg`), shown exactly as sent.
+
+## The home page toys (`play/`)
+- `play/home.css` holds every home style, `play/home.js` every toy, `play/img/` the art, `play/lib/` GSAP with ScrollTrigger and matter.js.
+- All the words live in the `home:` part of the settings block in `index.html`: what Avery and Stephen say, the running scoreboard, the scrolling story, the Truth or Let questions, the Debts list, the swipe cards and the back of the player card. Edit them there, not in `play/home.js`.
+- Lines marked with a chapter come from the manuscript word for word. Keep them that way.
+- Toys hold still for people who ask for less motion, and the sign-up pop-up waits until someone stops playing (`window.mtBusy`).
+- After changing a file in `play/`, raise the `?v=` number next to it in `index.html`, so returning readers get the new one.
 
 ## No, thanks
 - Picking new fonts (e.g. Fredoka for headings), or swapping her logo for a typed heart.
