@@ -342,9 +342,9 @@ body.t-night .ckl button.on{color:#2f2427}
   .cc-copy{position:static;width:auto}
   .cc-h1{--hs:min(22.6vw,170px)}
   .cc-copy .sub{max-width:34ch}
-  .cc-side{position:relative;right:auto;width:auto;height:454px;margin-top:8px}
+  .cc-side{position:relative;right:auto;width:auto;height:458px;margin-top:26px}
   .cc-book{--w:190px;bottom:128px;left:56%}
-  .cc-tape{right:auto;left:-6px;top:26px}
+  .cc-tape{right:auto;left:-6px;top:-14px}
   .cc-tape b{display:block}
   .cc-book .say{top:auto;bottom:-1%;color:var(--ln);text-shadow:0 1px 6px rgba(60,20,35,.55)}
   .cc-sun{left:56%;width:330px;height:330px;margin-left:-165px;top:calc(100% - 170px - 250px)}
