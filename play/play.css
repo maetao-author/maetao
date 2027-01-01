@@ -346,7 +346,7 @@ body.t-night .ckl button.on{color:#2f2427}
   .cc-book{--w:190px;bottom:128px;left:56%}
   .cc-tape{right:auto;left:-6px;top:26px}
   .cc-tape b{display:block}
-  .cc-book .say{top:auto;bottom:6%;color:var(--ln);text-shadow:0 1px 6px rgba(60,20,35,.55)}
+  .cc-book .say{top:auto;bottom:-1%;color:var(--ln);text-shadow:0 1px 6px rgba(60,20,35,.55)}
   .cc-sun{left:56%;width:330px;height:330px;margin-left:-165px;top:calc(100% - 170px - 250px)}
   .cc-board{left:auto;right:16px;bottom:12px;padding:8px 9px 8px 11px;gap:4px 6px}.cc-board b{font-size:17px;min-width:42px;padding:5px 4px 4px}
   .cc-say{left:74px;bottom:89px;font-size:23px}
