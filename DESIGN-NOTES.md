@@ -25,12 +25,16 @@ Read this before building anything new for the site. New work is based on **this
 - **Lots to touch, never plain** (Mae, January 2027): "really interactive", creative, mostly CSS. The home page is the showpiece; keep the other pages calmer. Everything has to work with a thumb, because Mae looks at the site on a phone.
 - **Photo:** the burgundy blazer studio portrait (`mae-tao.jpg`), shown exactly as sent.
 
-## The home page toys (`play/`)
-- `play/home.css` holds every home style, `play/home.js` every toy, `play/img/` the art, `play/lib/` GSAP with ScrollTrigger and matter.js.
-- All the words live in the `home:` part of the settings block in `index.html`: the umpire's calls, the running scoreboard, the scrolling story, the Truth or Let questions, the swipe cards, the letter and the back of the player card. Edit them there, not in `play/home.js`.
-- The ball machine and the umpire's chair were drawn for the site (`machine.webp`, `chair.webp`); the cat is the one from the bookshelf. The racket a reader paints is saved in their own browser and is the one they hold in the game.
-- Toys hold still for people who ask for less motion, and the sign-up pop-up waits until someone stops playing (`window.mtBusy`).
-- After changing a file in `play/`, raise the `?v=` number next to it in `index.html`, so returning readers get the new one.
+## The home page is a pop-up book (`pop/`)
+- Mae turned down a playable tennis court for the home page (January 2027: "redo do another design"). Don't bring the court, the ball machine or the umpire back.
+- `pop/home.js` builds the book and folds it as you scroll, `pop/home.css` is the look, `pop/img/` is the paper art, `pop/make-art.js` is the script that drew it. No libraries.
+- All the words are in the `popup:` part of the settings block in `index.html`: the speech bubble, the three tags, the story on the boat, who lives behind each window, the letter.
+- Each page has something to touch: plant flowers and knock over letters, flip tags and pull a tab for the lights, sail the boat, open shutters, pull out the letter. Keep at least one per page.
+- It is measured in paper units: 1 pixel on computers, half a pixel on phones (`U` in the script, `--u` in the styles). That keeps it smooth on a phone, so keep the two the same.
+- Headlines on the book are Instrument Serif, plain, with no single word picked out. Each page has its own room colour, and the three themes change those colours (`ROOMS`).
+- People who ask for less motion get the pages without the folding. The sign-up pop-up waits while someone is playing or on the letter page (`window.mtBusy`).
+- After changing a file in `pop/`, raise the `?v=` number next to it in `index.html`, so returning readers get the new one.
+- The portrait on the first page is `mae-tao.jpg` with the studio backdrop cut away and a paper edge added. Nothing about Mae is changed.
 
 ## No, thanks
 - **Avery and Stephen as characters on the site** (Mae, January 2027: "don't use Avery and Stephen pls"): no character art, no quotes from them, no games or jokes built on them. The book's own cover, blurb and sample, reader reviews and the name of the free chapter are fine.
