@@ -252,7 +252,7 @@ img{max-width:100%;display:block}
 .links a{text-decoration:none;font-weight:800;font-size:13.5px;color:var(--ink2);padding:8px 13px;border-radius:99px;transition:background .25s,color .25s}
 .links a:hover{background:rgba(240,193,199,.3)}
 .links a.on{background:var(--pink);color:#4a2f35}
-.burger{display:none;margin-left:auto;border:0;background:var(--soft);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:17px}
+.burger{display:none;margin-left:auto;border:0;background:var(--soft);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:17px;color:var(--ink)}
 
 /* type */
 .lab{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.03em}
@@ -307,26 +307,11 @@ section[data-view]:not(#quiz):not(#reviews){padding-top:50px}
 .hp{position:absolute;left:-9999px}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:60px 0 30px}
 .herocta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.stage{position:relative;height:460px;display:grid;place-items:center}
-.stage .blob{position:absolute;inset:30px 10px 10px 40px;border-radius:44% 56% 52% 48%/50% 44% 56% 50%;background:linear-gradient(150deg,var(--pink),var(--sage-l));opacity:.6;animation:morph 14s ease-in-out infinite}
-.stage .bk{position:absolute;transition:transform .6s cubic-bezier(.2,1.2,.35,1)}
-.stage .bk.b0{transform:rotate(-4deg);z-index:3}
-.stage .bk.b1{transform:translate(-120px,30px) rotate(-14deg) scale(.82);z-index:2}
-.stage .bk.b2{transform:translate(120px,40px) rotate(11deg) scale(.82);z-index:1}
-.stage:hover .bk.b1{transform:translate(-150px,20px) rotate(-18deg) scale(.84)}
-.stage:hover .bk.b2{transform:translate(150px,30px) rotate(15deg) scale(.84)}
-/* the books float gently and lean in when you hover */
+/* a gentle float for the little covers */
 @keyframes bkfloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
-.stage .bk{animation:bkfloat 6s ease-in-out infinite}
-.stage .bk.b1{animation-delay:-2s}.stage .bk.b2{animation-delay:-4s}
-.stage:hover .bk.b0{transform:rotate(-1deg) scale(1.04)}
 .cdcard .cover.mini{animation:bkfloat 5s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,1.2,.35,1)}
 .cdcard:hover .cover.mini{transform:rotate(2deg) scale(1.05)}
-.anno{position:absolute;z-index:5;pointer-events:none}
-@media (max-width:700px){.anno{display:none}}   /* on phones the note sat on top of the cover */
-@keyframes morph{50%{border-radius:56% 44% 46% 54%/44% 56% 44% 56%;transform:rotate(6deg)}}
 
 /* book covers */
 .cover{width:210px;aspect-ratio:var(--ar,2/3);border-radius:6px 16px 16px 6px;position:relative;overflow:hidden;box-shadow:var(--sh2), inset 4px 0 0 rgba(0,0,0,.08);background:var(--c1);cursor:pointer}
@@ -1308,13 +1293,12 @@ body.t-night .ph-pill{background:#fbeee9;color:#2f2427}
   .links{display:none;position:absolute;top:calc(100% + 8px);left:24px;right:24px;flex-direction:column;background:var(--paper);border-radius:24px;padding:10px;box-shadow:var(--sh2)}
   .links.open{display:flex}
   .burger{display:block}
-  .hero,.about,.quiz,.news,.two,.contact,.mgrid,.comm{grid-template-columns:minmax(0,1fr)}   /* minmax: long rows can't push the card wider than the phone */
+  .about,.quiz,.news,.two,.contact,.mgrid,.comm{grid-template-columns:minmax(0,1fr)}   /* minmax: long rows can't push the card wider than the phone */
   .comm aside{position:static}
   .solo{grid-template-columns:1fr;padding:28px;gap:26px}
   #themer{left:10px;bottom:10px;padding:4px}
   #themer button{width:26px;height:26px}
   .bgrid{grid-template-columns:1fr}
-  .stage{height:380px}
   .books{grid-template-columns:1fr 1fr}
   .mgrid .cover{margin:0 auto}
   .news{padding:28px}
@@ -1322,8 +1306,6 @@ body.t-night .ph-pill{background:#fbeee9;color:#2f2427}
 @media (max-width:560px){
   .books{grid-template-columns:1fr}
   .f2{grid-template-columns:1fr}
-  .stage .bk.b1{transform:translate(-80px,30px) rotate(-14deg) scale(.7)}
-  .stage .bk.b2{transform:translate(80px,40px) rotate(11deg) scale(.7)}
 }
 @media (prefers-reduced-motion:reduce){body:not(.fxon) *{animation:none!important;transition:none!important}body:not(.fxon) .rv{opacity:1;transform:none}}
 </style>
@@ -1347,27 +1329,36 @@ document.body.className = (localStorage.getItem('mt.theme') || 't-candy') + (loc
       <a href="#contact">contact</a>
     </nav>
     <button class="navtote" id="navTote" hidden aria-label="your tote" onclick="Shop.checkout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><b id="navToteN"></b></button>
+    <button class="navk" id="navK" aria-label="open the quick menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><kbd></kbd></button>
     <a class="btn dark sm" href="#newsletter" style="margin-left:6px">join the list ✉</a>
     <button class="burger" aria-label="menu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
   </div>
 </header>
 
 <main id="top">
-  <div class="wrap" data-view="home">
-    <div class="hero">
-      <div class="rv">
-        <a class="tape" id="heroTape" href="#books">𖹭 new: <b id="tapeTitle">book title</b></a>
-        <h1 class="h1">hi, I'm <span class="js-name">Mae Tao</span><span class="ast" style="margin-left:.2em">𖹭</span><br><em>I write stories.</em></h1>
+  <!-- 𖹭 centre court: the home page you can play on (play/play.js + play/play.css) -->
+  <div class="cc" id="court" data-view="home">
+    <div class="cc-scene" aria-hidden="true">
+      <div class="cc-sky"></div>
+      <div class="cc-sun"></div>
+      <div class="cc-clouds"><i></i><i></i><i></i></div>
+      <div class="cc-trees"></div>
+      <div class="cc-floor"><div class="cc-plane"></div></div>
+      <div class="cc-net"></div>
+    </div>
+    <div class="wrap cc-wrap">
+      <div class="cc-copy">
+        <h1 class="h1 cc-h1"><span class="l1">hi, I'm</span> <span class="l2"><span class="js-name">Mae Tao</span><span class="ast">𖹭</span></span> <em>I write stories.</em></h1>
         <p class="sub" id="tagline"></p>
         <div class="herocta">
-          <a class="btn dark" href="#books">browse the books →</a>
-          <button class="btn" onclick="openBook(featured().id,'buy')">get the eBook 𖹭</button>
+          <a class="btn dark" href="#books">browse the books</a>
+          <button class="btn rose" onclick="openBook(featured().id,'buy')">get the eBook 𖹭</button>
           <button class="btn ghost" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">which book first?</button>
         </div>
       </div>
-      <div class="stage rv" id="stage">
-        <div class="blob"></div>
-        <svg class="anno" style="right:0;top:12px" width="175" height="70" viewBox="0 0 175 70"><text x="22" y="22" font-family="Caveat" font-size="22" fill="#c66a77">instant download!</text><path d="M60 30 C 50 50, 30 52, 18 60" stroke="#c66a77" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18 60 l10 -2 M18 60 l3 -9" stroke="#c66a77" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="cc-side">
+        <div class="cc-book" id="ccBook"></div>
+        <a class="tape cc-tape" id="heroTape" href="#books">𖹭 new: <b id="tapeTitle">book title</b></a>
       </div>
     </div>
   </div>
@@ -1375,6 +1366,10 @@ document.body.className = (localStorage.getItem('mt.theme') || 't-candy') + (loc
   <section id="countdownSec" data-view="home" style="padding-top:10px">
     <div class="wrap" id="countdown"></div>
   </section>
+
+  <div class="tapes" id="tapes" data-view="home" aria-hidden="true"></div>
+
+  <section id="toys" data-view="home"><div class="wrap" id="toyBox"></div></section>
 
   <section id="books" data-view="books">
     <div class="wrap">
@@ -1569,11 +1564,16 @@ document.body.className = (localStorage.getItem('mt.theme') || 't-candy') + (loc
   </div>
 </footer>
 
-<div id="themer" aria-label="theme">
-  <button class="sw-candy" data-t="t-candy" title="pink candy" aria-label="pink candy theme"></button>
-  <button class="sw-sage" data-t="t-sage" title="soft sage" aria-label="soft sage theme"></button>
-  <button class="sw-night" data-t="t-night" title="cozy night" aria-label="cozy night theme">☾</button>
-  <button class="sw-fx" id="fxBtn" title="sparkles on / off" aria-label="toggle sparkles">✦</button>
+<div id="themer" role="group" aria-label="change the look">
+  <button class="dk-main" id="dkMain" aria-expanded="false" aria-label="change the look and sound"></button>
+  <div class="dk-fan">
+    <button class="sw-candy" data-t="t-candy" data-tip="pink sunset" aria-label="pink sunset colours"></button>
+    <button class="sw-sage" data-t="t-sage" data-tip="grass court" aria-label="grass court colours"></button>
+    <button class="sw-dusk" data-t="t-dusk" data-tip="book cover dusk" aria-label="book cover dusk colours"></button>
+    <button class="sw-night" data-t="t-night" data-tip="night match" aria-label="night match colours">☾</button>
+    <button class="sw-fx" id="fxBtn" data-tip="sparkles" aria-label="toggle sparkles">✦</button>
+    <button class="sw-snd" id="sndBtn" data-tip="sound" aria-label="toggle sound"></button>
+  </div>
 </div>
 <div id="toasts"></div>
 <div id="modalWrap"></div>
@@ -1667,7 +1667,7 @@ function renderHero(){
     $('#heroTape').firstChild.textContent = b.status === 'out now' ? '𖹭 my debut: ' : '𖹭 my debut, coming soon: ';
     const q = document.querySelector('.herocta .btn.ghost'); q.textContent = 'read a sample'; q.onclick = () => openBook(b.id, 'sample');
     $('#quiz').remove();
-    document.querySelector('.herocta .btn.dark').textContent = 'see my book →';
+    document.querySelector('.herocta .btn.dark').textContent = 'see my book';
     const h = document.querySelector('#books .h2'); h.innerHTML = 'my <em>debut</em>';
     h.parentElement.querySelector('.lab').textContent = 'the book'; h.parentElement.querySelector('.sub').textContent = 'My first book! Tap the cover to peek inside, read a sample, or grab your copy.';
     document.querySelectorAll('.facts .tag')[1].textContent = '✎ writing book two';
@@ -1676,10 +1676,6 @@ function renderHero(){
   document.title = S.name + ' · author';
   $('#tagline').textContent = S.tagline;
   $('#tapeTitle').textContent = featured().title;
-  const stage = $('#stage');
-  S.books.slice(0, 3).forEach((b, i) => {
-    const d = document.createElement('div'); d.className = 'bk b' + i; d.innerHTML = cover(b); stage.appendChild(d);
-  });
 }
 
 /* spines: colour from spineColor, else the cover palette */
@@ -1877,7 +1873,7 @@ let pockCtx;
 document.addEventListener('click', e => {
   const b = e.target.closest('.qball'); if (!b) return;
   b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop');
-  if (calmFx()) return;
+  if (calmFx() || localStorage.getItem('mt.sound') === '0') return;
   try {
     pockCtx = pockCtx || new (window.AudioContext || window.webkitAudioContext)();
     const c = pockCtx, t = c.currentTime + .01, o = c.createOscillator(), g = c.createGain();
@@ -3304,6 +3300,7 @@ function purr(el){
   const r = el.getBoundingClientRect(), pop = document.createElement('span');   // the little "purr 𖹭" floats above the cat (outside the 3D shelf so nothing hides it)
   pop.className = 'purrpop'; pop.textContent = 'purr 𖹭'; pop.style.left = (r.left + r.width / 2) + 'px'; pop.style.top = (r.top + r.height * .15) + 'px';
   document.body.appendChild(pop); setTimeout(() => pop.remove(), 2500);
+  if (localStorage.getItem('mt.sound') === '0') return;
   try {
     purrCtx = purrCtx || new (window.AudioContext || window.webkitAudioContext)();
     const ctx = purrCtx, t0 = ctx.currentTime + .02, dur = 2.4, sr = ctx.sampleRate;
@@ -3431,10 +3428,22 @@ function setupVisuals(){
   // 10 · theme switcher
   const themer = $('#themer');
   const mark = () => themer.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', document.body.classList.contains(b.dataset.t)));
-  if (!/\bt-(candy|sage|night)\b/.test(document.body.className)) document.body.classList.add('t-candy');
+  const VIBES = ['t-candy', 't-sage', 't-night', 't-dusk'];
+  if (!VIBES.some(v => document.body.classList.contains(v))) document.body.classList.add('t-candy');
+  // the new colours spread out in a circle from wherever you tapped
+  window.setVibe = (t, x = innerWidth / 2, y = innerHeight / 2) => {
+    if (!VIBES.includes(t) || document.body.classList.contains(t)) return;
+    const swap = () => { document.body.classList.remove(...VIBES); document.body.classList.add(t); try { localStorage.setItem('mt.theme', t); } catch {} mark(); dispatchEvent(new CustomEvent('mt:vibe', { detail: t })); };
+    if (!document.startViewTransition || calmFx()) return swap();
+    const root = document.documentElement, far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('vibing');
+    const vt = document.startViewTransition(swap);
+    vt.ready.then(() => root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 750, easing: 'cubic-bezier(.3,.7,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    vt.finished.finally(() => root.classList.remove('vibing'));
+  };
   themer.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.t) { document.body.classList.remove('t-candy', 't-sage', 't-night'); document.body.classList.add(b.dataset.t); localStorage.setItem('mt.theme', b.dataset.t); mark(); }
+    if (b.dataset.t) { const r = b.getBoundingClientRect(); setVibe(b.dataset.t, r.left + r.width / 2, r.top + r.height / 2); }
     if (b.id === 'fxBtn') {
       const off = !calmFx();   // what the reader sees now decides the flip, so it works even when the laptop asks for less motion
       try { if (off) { localStorage.setItem('mt.calm', '1'); localStorage.removeItem('mt.fx'); } else { localStorage.removeItem('mt.calm'); localStorage.setItem('mt.fx', '1'); } } catch {}
@@ -3505,6 +3514,7 @@ function go(v){
   $('#links').classList.remove('open');
   if (v === 'community') Community.mount();
   scrollTo(0, 0);
+  dispatchEvent(new CustomEvent('mt:view', { detail: v }));
 }
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
@@ -3801,9 +3811,13 @@ route();
 if (/static/.test(location.search)) document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
 </script>
 <!-- 𖹭 newsletter: settings live in nl/config.js -->
+<!-- 𖹭 everything that moves: the court, the little games, the Ctrl+K menu -->
+<link rel="stylesheet" href="play/play.css?v=0101a">
+<script src="play/matter.min.js" defer></script>
+<script src="play/play.js?v=0101a" defer></script>
 <link rel="stylesheet" href="nl/embed.css?v=1205a">
 <script src="nl/config.js?v=1205a"></script>
 <script src="nl/nl.js?v=1205a"></script>
-<script src="nl/embed.js?v=1205a"></script>
+<script src="nl/embed.js?v=0101a"></script>
 </body>
 </html>

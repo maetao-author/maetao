@@ -18,6 +18,7 @@ Read this before building anything new for the site. New work is based on **this
 - **Soft edges, no harsh lines.** Round corners everywhere, soft shadows and tints instead of borders, pill buttons, lots of space. Aesthetic, creative, elegant.
 - **Mostly CSS** for the look: shapes, washi tape, stickers, animations, pop-ups.
 - Cute decorations in the site's style: washi tape labels, sticker circles, blobs, envelope, confetti hearts.
+- **Lots of interactiveness, and nothing plain** (Jan 2027). Things to drag, throw, flip and find, made from the book itself (tennis, the pillow wall, the press conference) rather than generic effects. It lives in `play/`.
 - The newsletter is **built into the existing website**, not a separate app.
 - Free tools only (GitHub Pages, Supabase, Resend). Two letters a month. Friendly voice, not salesy.
 - Show a **preview** before anything goes live, including what readers see versus what only Mae sees.
