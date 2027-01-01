@@ -144,42 +144,42 @@ window.MAE_SITE = {
   // 𖹭 the home page: the words inside the games and toys. Change any of them here. (How it moves lives in the play/ folder.)
   home: {
     letHint: "make a mess, then press it",
-    // tap Avery or Stephen on the court and they say one of these (all from the book)
-    avery: ["Coward's way out.", "The Great Wall of Lior.", "This is fine.", "We don't think about that."],
-    stephen: ["Fine.", "No.", "Every day.", "You look like a crime scene."],
+    // tap the sleepy umpire and it makes one of these calls
+    umpire: ["Out.", "Let.", "Quiet, please.", "Overruled.", "New balls, please.", "Time. Nap time."],
     // the black scoreboard strip: [words, score]
     scoreboard: [["rivals to lovers", "15"], ["second chance", "30"], ["one bed", "40"], ["one pillow wall", "deuce"], ["secret relationship", "advantage"], ["a very public grovel", "game"]],
     // the book that turns while you scroll
     story: [
-      { h: "Ten years ago he dumped her <em>on live TV.</em>", p: "Avery Auclair is world No. 7, and she got there on pure spite." },
-      { h: "Now they have to win <em>Olympic gold</em> together.", p: "Her federation pairs them for mixed doubles in Los Angeles. She should walk away, except she has never once let Stephen Lior win." },
+      { h: "Ten years ago he dumped her <em>on live TV.</em>", p: "She's world No. 7, and she got there on pure spite." },
+      { h: "Now they have to win <em>Olympic gold</em> together.", p: "Her federation pairs them for mixed doubles in Los Angeles. She should walk away, except she has never once let him win." },
       { h: "One season. One hotel room. <em>One wall of pillows.</em>", p: "It lasts exactly three nights." },
       { h: "Read it <em>from the start.</em>", p: "" }
     ],
-    // Truth or Let: win a point, ask him a question. "say" is his answer, word for word from the book
+    // Truth or Let: win a point off the ball machine, ask Mae a question. An answer of "Let." means you replay the point
     truths: [
-      { ask: "Did you ever miss playing with her? Even once?", say: "Every day.", from: "chapter 6" },
-      { ask: "How did it feel to win that five-setter?", say: "Fine.", from: "chapter 2" },
-      { ask: "Why did you do it?", say: "Let.", from: "chapter 6" },
-      { ask: "Would you sleep on the chaise?", say: "No.", from: "chapter 12" },
-      { ask: "How does she look on the chaise?", say: "You look like a crime scene.", from: "chapter 12" },
-      { ask: "Whose idea was the pillow wall?", say: "That's not fair. You built it.", from: "chapter 12" }
+      { ask: "What were your fanfiction usernames?", say: "Let." },
+      { ask: "When did you last pick up a racket?", say: "It's been a while. I blame high school, college and high expectations, in that order." },
+      { ask: "How did you find your way back to writing?", say: "In college, by way of a tennis court." },
+      { ask: "Who wins, you or your grandparents?", say: "Let." },
+      { ask: "What do you run on?", say: "Tea." },
+      { ask: "Do you really answer your DMs?", say: "Every single one." },
+      { ask: "How long have you wanted to write?", say: "As long as I can remember." },
+      { ask: "Is there a book two?", say: "I'm writing it." }
     ],
-    lastQuestion: { ask: "Do you still hate me?", let: "“Let,” Avery says.", from: "chapter 6" },
-    // Avery's Debts note (real entries from chapter 7)
-    debts: ["2018 YOG. “Done carrying her.” Live TV. Gave back the medal.", "2021, Wimbledon: walked past me in the tunnel, didn't look.", "2023, IW courtesy car: he had the window seat.", "2028 AO: Paragraph nine. Takes the spotlight without even trying."],
-    debtReplies: ["You don't go back and change the entries. That's the whole point.", "That's what makes it a ledger and not a diary.", "Stop forgiving him. I'm not done."],
-    // the swipe cards. art: "rivals", "carry", "keytag", "peel" or "" for none
+    // win the whole game and Mae asks you one
+    lastQuestion: { ask: "Will you read my book?", yes: "Good answer.", let: "I'll take that as a maybe." },
+    // the swipe cards. art: "rackets", "ball", "keytag", "badge" or "" for a heart
     tropes: [
-      { t: "rivals to lovers", p: "World No. 7 against world No. 3, on the same side of the net.", art: "rivals", c: "#a9b8a8", k: "#2f2427" },
-      { t: "one bed", p: "Paris. One suite. A chaise that's four feet long and a man who's six foot three.", art: "keytag", c: "#a84c5b" },
+      { t: "rivals to lovers", p: "World No. 7 and world No. 3, on the same side of the net.", art: "rackets", c: "#a9b8a8", k: "#2f2427" },
+      { t: "second chance", p: "Some points you get to play again.", art: "ball", c: "#a84c5b" },
+      { t: "forced proximity", p: "One hotel room. One wall of pillows. It lasts exactly three nights.", art: "keytag", c: "#fbe3e2", k: "#3a2b2f" },
       { t: "secret relationship", p: "Different cars, different routes, twenty minutes apart.", art: "", c: "#2f2427" },
-      { t: "she keeps score", p: "One orange every changeover, peeled in one long spiral. One list of everything he's ever done.", art: "peel", c: "#fbe3e2", k: "#3a2b2f" },
-      { t: "he carries her", p: "Ten years ago he said he was done. Anyway, look.", art: "carry", c: "#d98f97" }
+      { t: "tennis romance", p: "You don't need to know a single rule.", art: "badge", c: "#d98f97", k: "#2f2427" }
     ],
     // the back of your player card on the about page and the home page
-    card: [["plays out of", "Cebu"], ["taught by", "her grandparents, who play to win"], ["early career", "fanfiction on Wattpad, Tumblr and AO3"], ["old usernames", "classified"], ["titles", "Call It a Let (2026)"], ["next up", "book two, already giving her trouble"]],
-    about: "I got my start writing fanfiction, was told writing wouldn't get me anywhere, believed it for a while, and then wrote a whole novel anyway."
+    card: [["plays out of", "Cebu"], ["taught by", "her grandparents, who play to win"], ["early career", "fanfiction on Wattpad, Tumblr and AO3"], ["titles", "Call It a Let (2026)"], ["next up", "book two, already giving her trouble"]],
+    about: "I got my start writing fanfiction, was told writing wouldn't get me anywhere, believed it for a while, and then wrote a whole novel anyway.",
+    letter: "Join my letters and I'll send you a bonus chapter for free: the first date, told from his side of the net."
   },
   season: "auto",   // background effect: "auto" (snow in Dec/Jan, hearts in Feb, blossoms Mar–May, hearts otherwise), "snow", "blossom", "hearts" or "off"
   arc: {      // early reader (ARC) team
@@ -1367,7 +1367,7 @@ body.t-night .ph-pill{background:#fbeee9;color:#2f2427}
 }
 @media (prefers-reduced-motion:reduce){body:not(.fxon) *{animation:none!important;transition:none!important}body:not(.fxon) .rv{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="play/home.css?v=0102a">
+<link rel="stylesheet" href="play/home.css?v=0102b">
 </head>
 <body>
 <div id="splash"><div class="sp-in"><div id="spLogo" style="width:180px;height:129px"></div><div class="hand">welcome in 𖹭</div></div></div>
@@ -1403,10 +1403,10 @@ document.body.className = (localStorage.getItem('mt.theme') || 't-candy') + (loc
     <div class="pl-hedge b" aria-hidden="true"></div>
     <div class="pl-wall" aria-hidden="true"></div>
     <div class="pl-lamp l" aria-hidden="true"><b></b><i></i></div><div class="pl-lamp r" aria-hidden="true"><b></b><i></i></div>
-    <button class="pl-ch av" type="button" aria-label="Avery Auclair. Tap to hear her."><img src="play/img/avery.webp" width="691" height="1100" alt=""><span class="pl-bub" aria-live="polite"></span></button>
-    <button class="pl-ch st" type="button" aria-label="Stephen Lior. Tap to hear him."><img src="play/img/stephen.webp" width="532" height="1100" alt=""><span class="pl-bub" aria-live="polite"></span></button>
     <div class="pl-net" aria-hidden="true"></div>
     <div class="pl-clay" aria-hidden="true"><svg viewBox="0 0 1000 300" preserveAspectRatio="none"><path class="d" vector-effect="non-scaling-stroke" stroke-width="7" d="M-30 46H1030M60 46L-60 300M940 46L1060 300M500 46V72"/><path class="m" vector-effect="non-scaling-stroke" stroke-width="5" d="M-30 23H1030M70 23L-60 300M930 23L1060 300"/></svg></div>
+    <button class="pl-ch mc" id="plMach" type="button" aria-label="The ball machine. Tap to fire some balls."><span class="rec"><img src="play/img/machine.webp" width="520" height="678" alt=""><i></i><i></i></span></button>
+    <button class="pl-ch um" id="plUmp" type="button" aria-label="The umpire, a sleeping cat. Tap for a call."><img src="play/img/chair.webp" width="430" height="916" alt=""><img class="cat" src="decor/cat.webp" width="281" height="200" alt=""><span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span><span class="pl-bub" aria-live="polite"></span></button>
     <div class="pl-play" id="plPlay" aria-hidden="true"></div>
     <div class="pl-hi" id="plHi" aria-hidden="true"><span class="tape">hi, I'm</span></div>
     <div class="pl-foot"><div class="wrap">
@@ -1430,18 +1430,29 @@ document.body.className = (localStorage.getItem('mt.theme') || 't-candy') + (loc
     <div class="pl-bkw pl-drag" id="plBkw"><div class="pl-bk" id="plBk"></div><img class="pl-key" src="play/img/keytag.webp" width="420" height="276" alt="" id="plKey"></div>
   </div></div></div>
 
-  <!-- 4 · Truth or Let -->
+  <!-- 4 · paint a racket, then play with it -->
+  <div class="pl-rk" data-view="home" id="racket"><div class="wrap">
+    <div class="pl-rt"><h2 class="pl-h">Paint your <em>own racket.</em></h2>
+      <p>Drag across the strings. It's the one you'll hold on the next court.</p>
+      <div class="pl-sw" id="plPaint" role="group" aria-label="paint"></div>
+      <div class="pl-st" id="plStamp" role="group" aria-label="stencils"></div>
+      <div class="pl-sw grip" id="plGrip" role="group" aria-label="frame and grip"></div>
+      <div class="row"><button class="btn dark" type="button" id="plTake">take it to the court</button><button class="btn" type="button" id="plWipe">wipe the strings</button></div></div>
+    <div class="pl-rc"><canvas id="plRk" width="840" height="1982" aria-label="Your racket. Drag across the strings to paint them."></canvas></div>
+  </div></div>
+
+  <!-- 5 · Truth or Let -->
   <div class="pl-game" data-view="home" id="truthorlet"><div class="wrap">
     <div class="pl-gh"><h2 class="pl-big">Truth <em>or</em> Let</h2>
-      <p>Avery made this game up when she was fifteen. Win a point and you get to ask Stephen a question. He has to answer it truthfully, or he can call let.</p></div>
-    <div class="pl-tv" id="plTv"><canvas id="plCv" tabindex="0" aria-label="A game of tennis against Stephen Lior. Move with the left and right arrow keys, serve with the space bar."></canvas>
+      <p>You against the ball machine. Win a point and you get to ask me a question. I have to answer it truthfully, or I can call let.</p></div>
+    <div class="pl-tv" id="plTv"><canvas id="plCv" tabindex="0" aria-label="A game of tennis against a ball machine. Move with the left and right arrow keys, serve with the space bar."></canvas>
       <div class="pl-sb" id="plSb" aria-live="polite"></div><div class="pl-flash" id="plFlash" aria-hidden="true"></div><div class="pl-msg" id="plMsg" aria-live="polite"></div></div>
   </div></div>
 
-  <!-- 5 · her list, your list -->
+  <!-- 6 · what's your type? -->
   <div class="pl-lists" data-view="home" id="lists"><div class="wrap">
-    <div class="pl-phone"><div class="pl-note" id="plNote"></div></div>
-    <div class="pl-deckw"><h2 class="pl-h">She keeps a list. <em>What's on yours?</em></h2>
+    <div class="pl-lt"><h2 class="pl-h">What's <em>your type?</em></h2><p>Swipe right on the tropes you'd lose sleep for, left on the ones you wouldn't.</p></div>
+    <div class="pl-deckw">
       <div class="pl-deck" id="plDeck"></div>
       <div class="pl-pass" id="plPass"><button class="n" type="button" aria-label="not for me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="y" type="button" aria-label="my type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C6 16 3 12.6 3 9a4.6 4.6 0 0 1 9-1.5A4.6 4.6 0 0 1 21 9c0 3.6-3 7-9 11z"/></svg></button></div></div>
   </div></div>
@@ -1536,7 +1547,7 @@ document.body.className = (localStorage.getItem('mt.theme') || 't-candy') + (loc
       <div class="row"><a class="btn" href="#about">more about me</a><a class="btn ghost" href="#community">come hang out</a></div></div>
   </div></div>
   <div class="pl-mail" data-view="home" id="letter"><div class="wrap">
-    <h2 class="pl-h">Want <em>Stephen's</em> side of the story?</h2>
+    <h2 class="pl-h">There's a letter in here <em>for you.</em></h2>
     <div class="pl-env" id="plEnv"><div class="bk1"></div>
       <div class="lt"><b>psst, over here</b><p id="plMag"></p>
         <form id="plForm" novalidate><input type="email" name="em" placeholder="your email" autocomplete="email" aria-label="your email" required><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn rose" type="submit">send me the chapter</button></form>
@@ -3883,11 +3894,11 @@ if (/static/.test(location.search)) document.querySelectorAll('.rv').forEach(el 
 <link rel="stylesheet" href="nl/embed.css?v=1205a">
 <script src="nl/config.js?v=1205a"></script>
 <script src="nl/nl.js?v=1205a"></script>
-<script src="nl/embed.js?v=0102a"></script>
+<script src="nl/embed.js?v=0102b"></script>
 <!-- 𖹭 the court, the game and the toys on the home page -->
 <script src="play/lib/gsap.min.js"></script>
 <script src="play/lib/ScrollTrigger.min.js"></script>
 <script src="play/lib/matter.min.js"></script>
-<script src="play/home.js?v=0102a"></script>
+<script src="play/home.js?v=0102b"></script>
 </body>
 </html>

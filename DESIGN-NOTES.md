@@ -27,12 +27,13 @@ Read this before building anything new for the site. New work is based on **this
 
 ## The home page toys (`play/`)
 - `play/home.css` holds every home style, `play/home.js` every toy, `play/img/` the art, `play/lib/` GSAP with ScrollTrigger and matter.js.
-- All the words live in the `home:` part of the settings block in `index.html`: what Avery and Stephen say, the running scoreboard, the scrolling story, the Truth or Let questions, the Debts list, the swipe cards and the back of the player card. Edit them there, not in `play/home.js`.
-- Lines marked with a chapter come from the manuscript word for word. Keep them that way.
+- All the words live in the `home:` part of the settings block in `index.html`: the umpire's calls, the running scoreboard, the scrolling story, the Truth or Let questions, the swipe cards, the letter and the back of the player card. Edit them there, not in `play/home.js`.
+- The ball machine and the umpire's chair were drawn for the site (`machine.webp`, `chair.webp`); the cat is the one from the bookshelf. The racket a reader paints is saved in their own browser and is the one they hold in the game.
 - Toys hold still for people who ask for less motion, and the sign-up pop-up waits until someone stops playing (`window.mtBusy`).
 - After changing a file in `play/`, raise the `?v=` number next to it in `index.html`, so returning readers get the new one.
 
 ## No, thanks
+- **Avery and Stephen as characters on the site** (Mae, January 2027: "don't use Avery and Stephen pls"): no character art, no quotes from them, no games or jokes built on them. The book's own cover, blurb and sample, reader reviews and the name of the free chapter are fine.
 - Picking new fonts (e.g. Fredoka for headings), or swapping her logo for a typed heart.
 - The ♡ heart symbol: use **𖹭** instead (needs the Noto Sans Medefaidrin font, already loaded).
 - Emoji. Use her icon set in `nl/icons/` (recoloured to the palette, outlines melted in) and the small UI icons in `nl/icons/ui.svg`.
