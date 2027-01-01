@@ -240,7 +240,7 @@ home(-1); wins.forEach((b, i) => b.onclick = () => {  const on = !b.classList.co
 const env = $('#puEnv'); env.onclick = () => {  const on = env.classList.toggle('on'); env.setAttribute('aria-expanded', on); if (on && !phone()) setTimeout(() => $('#puForm').em.focus({ preventScroll: true }), 900); };
 bk.querySelector('[data-wall="4"]').addEventListener('click', e => { if (still()) return;  const s = el('<i class="pu-star"></i>'); s.style.left = e.offsetX + 'px'; s.style.top = e.offsetY + 'px'; e.currentTarget.appendChild(s); setTimeout(() => s.remove(), 1000); });
 $('#puForm').onsubmit = e => { e.preventDefault(); const f = e.target, em = f.em.value.trim(); if (f.website.value) return; if (!/^\S+@\S+\.\S+$/.test(em)) { f.em.focus(); anim(f, [{ transform: 'translateX(-10px)' }, { transform: 'none' }], 700); return toast('that email looks a little off'); }
-   subscribe(em, f.querySelector('button')); if (!env.classList.contains('on')) env.click(); $('#puLeP').textContent = P_.letter.thanks; f.em.value = ''; };
+   subscribe(em, f.querySelector('button')); if (!env.classList.contains('on')) env.click(); $('#puLeP').textContent = P_.letter.thanks; setTimeout(() => $('#puLeP').textContent = P_.letter.text, 7000); };
 window.mtBusy = () => onScreen;   // the book has its own letter page, so the sign-up pop-up waits until someone leaves it
 
 /* ---------- opening night: the cover lifts by itself the first time ---------- */
