@@ -32,7 +32,7 @@ Read this before building anything new for the site. New work is based on **this
 - Each page has something to touch: plant flowers and knock over letters, flip tags and pull a tab for the lights, sail the boat, open shutters, pull out the letter. Keep at least one per page.
 - It is measured in paper units: 1 pixel on computers, half a pixel on phones (`U` in the script, `--u` in the styles). That keeps it smooth on a phone, so keep the two the same.
 - Headlines on the book are Instrument Serif, plain, with no single word picked out. Each page has its own room colour, and the three themes change those colours (`ROOMS`).
-- People who ask for less motion get the pages without the folding. The sign-up pop-up waits while someone is playing or on the letter page (`window.mtBusy`).
+- People who ask for less motion get the pages without the folding. The sign-up pop-up waits while the book is on screen, because the book has its own letter page (`window.mtBusy`).
 - After changing a file in `pop/`, raise the `?v=` number next to it in `index.html`, so returning readers get the new one.
 - The portrait on the first page is `mae-tao.jpg` with the studio backdrop cut away and a paper edge added. Nothing about Mae is changed.
 

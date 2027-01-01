@@ -186,31 +186,30 @@ addEventListener('pointermove', e => { if (sx === null || still()) return; const
 ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { if (sx === null) return; sx = null; tx = clamp(tx, -.5, .5) * (phone() ? 0 : 1); wake(); }));
 
 /* ---------- things to touch ---------- */
-let played = 0; const play = () => played = Date.now(), mid = e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 const anim = (e, k, ms = 1100, o = {}) => { if (still()) return; e.getAnimations().forEach(a => a.id === 'toy' && a.cancel()); const a = e.animate(k, { duration: ms, easing: SPRING, ...o }); a.id = 'toy'; return a; };
 const boing = (e, deg) => anim(e, [{ transform: `rotateX(${deg}deg)` }, { transform: 'rotateX(0deg)' }], 1300);
 
 /* page one: she talks, the letters fall over and spring back, the ground grows flowers */
 let sayN = 0, sayT; const say = $('#puSay');
 function speak(){ const l = P_.bubble; say.textContent = l[sayN++ % l.length]; say.classList.remove('on'); void say.offsetWidth; say.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => say.classList.remove('on'), 4200); }
-const maeB = bk.querySelector('.pu-mae'); maeB.onclick = () => { play(); speak(); boing(maeB, -14); };
-const letters = [...bk.querySelectorAll('.pu-letter')]; letters.forEach((b, i) => b.onclick = () => { play(); anim(b, [{ transform: 'rotateX(-88deg)', easing: 'ease-in' }, { transform: 'rotateX(0)' }], 1500); letters.forEach((c, n) => { if (n !== i) setTimeout(() => boing(c, -26 / (1 + Math.abs(n - i) * .6)), 60 * Math.abs(n - i)); }); });
-bk.querySelectorAll('.tapme').forEach(e => e.addEventListener('click', () => { play(); const g = e.querySelector('.in'); anim(g, [{ transform: 'rotateZ(5deg) rotateX(-16deg)' }, { transform: 'none' }], 1500); }));
+const maeB = bk.querySelector('.pu-mae'); maeB.onclick = () => {  speak(); boing(maeB, -14); };
+const letters = [...bk.querySelectorAll('.pu-letter')]; letters.forEach((b, i) => b.onclick = () => {  anim(b, [{ transform: 'rotateX(-88deg)', easing: 'ease-in' }, { transform: 'rotateX(0)' }], 1500); letters.forEach((c, n) => { if (n !== i) setTimeout(() => boing(c, -26 / (1 + Math.abs(n - i) * .6)), 60 * Math.abs(n - i)); }); });
+bk.querySelectorAll('.tapme').forEach(e => e.addEventListener('click', () => {  const g = e.querySelector('.in'); anim(g, [{ transform: 'rotateZ(5deg) rotateX(-16deg)' }, { transform: 'none' }], 1500); }));
 let grown = []; const FL = ['f1', 'f4', 'f2', 'f5', 'f3', 'f6'];
-bk.querySelector('[data-floor="0"]').addEventListener('click', e => { if (shown !== 0) return; play(); const s = .5 + Math.random() * .28;
+bk.querySelector('[data-floor="0"]').addEventListener('click', e => { if (shown !== 0) return;  const s = .5 + Math.random() * .28;
   const q = addPiece(0, { n: FL[grown.length % 6], w: 200 * s, h: 320 * s, x: (e.offsetX - W / 2) / U, d: clamp(e.offsetY / U, 60, H / U - 8), cls: 'grown' }); q.o.m = null; need(0); q.a = still() ? 90 : 4; q.k = 120; q.c = 7; q.e.classList.add('live'); q.on = false;
   grown.push(q); if (grown.length > 26) { const old = grown.shift(); old.e.remove(); old.sh.remove(); pieces = pieces.filter(x => x !== old); } wake(); });
 
 /* page two: tags to flip, a tab to pull, a book to spin */
-bk.querySelectorAll('.pu-tag').forEach(t => t.onclick = () => { play(); t.classList.toggle('on'); });
+bk.querySelectorAll('.pu-tag').forEach(t => t.onclick = () => {  t.classList.toggle('on'); });
 const pull = $('#puPull'); let pd = null; const lights = on => { root.classList.toggle('lit', on); pull.setAttribute('aria-pressed', on); $('#puPullT').textContent = on ? 'lights on' : 'pull me'; };
-pull.addEventListener('pointerdown', e => { pd = { x: e.clientX, m: 0 }; pull.setPointerCapture(e.pointerId); pull.classList.add('held'); play(); });
+pull.addEventListener('pointerdown', e => { pd = { x: e.clientX, m: 0 }; pull.setPointerCapture(e.pointerId); pull.classList.add('held');  });
 pull.addEventListener('pointermove', e => { if (!pd) return; pd.m = (e.clientX - pd.x) / sc / U; pull.style.setProperty('--pl', clamp(pd.m + (root.classList.contains('lit') ? 40 : 0), -6, 100) * U + 'px'); });
 const letgo = () => { if (!pd) return; const m = pd.m, was = root.classList.contains('lit'); pd = null; pull.classList.remove('held'); pull.style.removeProperty('--pl'); pull._t = Date.now(); lights(Math.abs(m) < 8 ? !was : was ? m > -30 : m > 30); };
 pull.addEventListener('pointerup', letgo); pull.addEventListener('pointercancel', letgo); pull.onclick = () => { if (Date.now() - (pull._t || 0) > 400) lights(!root.classList.contains('lit')); };
 const book = $('#puBook'); let ry = -26, rv = 0, bd = null, br = 0; const setB = () => book.style.setProperty('--ry', ry + 'deg'); setB();
 const coast = () => { br = 0; if (bd) return; rv *= .95; ry += rv; const near = Math.round((ry + 26) / 360) * 360 - 26; if (Math.abs(rv) < .9) ry += (near - ry) * .07; setB(); if (Math.abs(rv) > .02 || Math.abs(near - ry) > .1) br = requestAnimationFrame(coast); };
-book.addEventListener('pointerdown', e => { bd = { x: e.clientX, r: ry, m: 0 }; rv = 0; book.setPointerCapture(e.pointerId); play(); });
+book.addEventListener('pointerdown', e => { bd = { x: e.clientX, r: ry, m: 0 }; rv = 0; book.setPointerCapture(e.pointerId);  });
 book.addEventListener('pointermove', e => { if (!bd) return; const n = bd.r + (e.clientX - bd.x) * .9; bd.m = Math.max(bd.m, Math.abs(e.clientX - bd.x)); rv = clamp(n - ry, -22, 22); ry = n; setB(); });
 const drop = e => { if (!bd) return; const m = bd.m; bd = null; if (e.type === 'pointerup' && m < 7) { rv = 0; openBook(B.id, 'sample'); } if (!br) br = requestAnimationFrame(coast); }; book.addEventListener('pointerup', drop); book.addEventListener('pointercancel', drop);
 book.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBook(B.id, 'sample'); } if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { rv = e.key === 'ArrowLeft' ? -18 : 18; if (!br) br = requestAnimationFrame(coast); } });
@@ -221,11 +220,11 @@ const sea = P_.sea, sailIn = $('#puSail'), boat = $('#puBoat'), boatP = pieces.f
 function boatTo(v, quiet){ const way = Math.sign(v - sail); sail = clamp(v); const half = phone() ? 95 : 400; boatP.g.x = lerp(-half, half, sail); boatP.e.style.marginLeft = (boatP.g.x - boatP.g.w / 2) + 'px'; boatP.sh.style.left = (W / 2 + boatP.g.x - boatP.g.w * .46) + 'px';
   sailIn.value = Math.round(sail * 1000); sailIn.style.setProperty('--v', sail * 100 + '%'); if (!quiet && way) { boat.style.setProperty('--ln', way * 7 + 'deg'); clearTimeout(lean); lean = setTimeout(() => boat.style.setProperty('--ln', '0deg'), 180); }
   const n = Math.min(sea.length - 1, Math.round(sail * (sea.length - 1))); if (n !== stop) { stop = n; const c = capE[2]; $('#puSeaH').textContent = sea[n].title; $('#puSeaP').textContent = sea[n].text; if (!quiet) { c.classList.remove('chg'); void c.offsetWidth; c.classList.add('chg'); } sailIn.setAttribute('aria-valuetext', sea[n].title); } }
-sailIn.oninput = () => { play(); boatTo(sailIn.value / 1000); };
-let bo = null; boat.addEventListener('pointerdown', e => { bo = { x: e.clientX, s: sail }; boat.setPointerCapture(e.pointerId); play(); }); boat.addEventListener('pointermove', e => { if (bo) boatTo(bo.s + (e.clientX - bo.x) / sc / ((phone() ? 95 : 400) * 2)); }); ['pointerup', 'pointercancel'].forEach(t => boat.addEventListener(t, () => bo = null));
+sailIn.oninput = () => {  boatTo(sailIn.value / 1000); };
+let bo = null; boat.addEventListener('pointerdown', e => { bo = { x: e.clientX, s: sail }; boat.setPointerCapture(e.pointerId);  }); boat.addEventListener('pointermove', e => { if (bo) boatTo(bo.s + (e.clientX - bo.x) / sc / ((phone() ? 95 : 400) * 2)); }); ['pointerup', 'pointercancel'].forEach(t => boat.addEventListener(t, () => bo = null));
 const fish = [...bk.querySelectorAll('.pu-fish')]; const leap = (f, x) => { if (still()) return; if (x != null) { const q = pieces.find(o => o.e.contains(f)); q.e.style.marginLeft = (x - W / 2 - q.g.w / 2) + 'px'; } anim(f, [{ transform: 'translate(-45%,75%) rotate(-60deg)', opacity: 1, easing: 'cubic-bezier(.2,.7,.5,1)' }, { transform: 'translate(0,-175%) rotate(4deg)', opacity: 1, easing: 'cubic-bezier(.5,0,.8,.4)' }, { transform: 'translate(45%,80%) rotate(68deg)', opacity: 1 }], 1150, { easing: 'linear' }); };
-let fi = 0; bk.querySelector('[data-floor="2"]').addEventListener('click', e => { play(); leap(fish[fi++ % 2], e.offsetX); });
-view.addEventListener('click', e => { if (shown === 2 && !e.target.closest('.pu-ly,[data-floor="2"]')) { play(); leap(fish[fi++ % 2], W / 2 + (e.clientX - innerWidth / 2) / sc); } });
+let fi = 0; bk.querySelector('[data-floor="2"]').addEventListener('click', e => {  leap(fish[fi++ % 2], e.offsetX); });
+view.addEventListener('click', e => { if (shown === 2 && !e.target.closest('.pu-ly,[data-floor="2"]')) {  leap(fish[fi++ % 2], W / 2 + (e.clientX - innerWidth / 2) / sc); } });
 setInterval(() => { if (shown === 2 && onScreen && !document.hidden) leap(fish[fi++ % 2], W * (.2 + Math.random() * .6)); }, 3800);
 
 /* page four: who's home */
@@ -233,16 +232,16 @@ const stH = $('#puStH'), stP = $('#puStP'), stB = $('#puStB'), wins = [...bk.que
 function home(i){ const w = P_.windows[i], r = w && w.quote && (S.quotes || []).find(x => x.name === w.quote);
   const [t, x] = i < 0 ? [P_.street.title, P_.street.text] : r ? [r.text, '', r] : [w.title, w.text]; capE[3].classList.toggle('said', !!r); stH.textContent = r ? '“' + t + '”' : t; stP.textContent = r ? `${r.name}, ${r.handle}` : x || '';
   stB.innerHTML = w && w.link ? `<a class="btn" href="${esc(safeUrl(w.link) || '#community')}">${esc(w.button || 'come in')}</a>` : ''; if (i >= 0) { capE[3].classList.remove('chg'); void capE[3].offsetWidth; capE[3].classList.add('chg'); } }
-home(-1); wins.forEach((b, i) => b.onclick = () => { play(); const on = !b.classList.contains('on'); wins.forEach(x => { if (x !== b) { x.classList.remove('on', 'now'); x.setAttribute('aria-expanded', false); } }); b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); home(on ? i : -1); });
+home(-1); wins.forEach((b, i) => b.onclick = () => {  const on = !b.classList.contains('on'); wins.forEach(x => { if (x !== b) { x.classList.remove('on', 'now'); x.setAttribute('aria-expanded', false); } }); b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); home(on ? i : -1); });
 /* tallest quote decides how much room the words get, so nothing jumps */
 { let best = -1, len = 0; P_.windows.forEach((w, i) => { const r = w.quote && (S.quotes || []).find(x => x.name === w.quote); if (r && r.text.length > len) { len = r.text.length; best = i; } }); if (best >= 0) { const g = capE[3].cloneNode(true); g.classList.add('said', 'ghost'); g.removeAttribute('data-c'); g.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); const r = S.quotes.find(x => x.name === P_.windows[best].quote); g.querySelector('h2').textContent = '“' + r.text + '”'; g.querySelector('p').textContent = r.name; g.setAttribute('aria-hidden', 'true'); caps.appendChild(g); capE.push(g); } }
 
 /* page five: the envelope, falling stars, the sign-up */
-const env = $('#puEnv'); env.onclick = () => { play(); const on = env.classList.toggle('on'); env.setAttribute('aria-expanded', on); if (on && !phone()) setTimeout(() => $('#puForm').em.focus({ preventScroll: true }), 900); };
-bk.querySelector('[data-wall="4"]').addEventListener('click', e => { if (still()) return; play(); const s = el('<i class="pu-star"></i>'); s.style.left = e.offsetX + 'px'; s.style.top = e.offsetY + 'px'; e.currentTarget.appendChild(s); setTimeout(() => s.remove(), 1000); });
+const env = $('#puEnv'); env.onclick = () => {  const on = env.classList.toggle('on'); env.setAttribute('aria-expanded', on); if (on && !phone()) setTimeout(() => $('#puForm').em.focus({ preventScroll: true }), 900); };
+bk.querySelector('[data-wall="4"]').addEventListener('click', e => { if (still()) return;  const s = el('<i class="pu-star"></i>'); s.style.left = e.offsetX + 'px'; s.style.top = e.offsetY + 'px'; e.currentTarget.appendChild(s); setTimeout(() => s.remove(), 1000); });
 $('#puForm').onsubmit = e => { e.preventDefault(); const f = e.target, em = f.em.value.trim(); if (f.website.value) return; if (!/^\S+@\S+\.\S+$/.test(em)) { f.em.focus(); anim(f, [{ transform: 'translateX(-10px)' }, { transform: 'none' }], 700); return toast('that email looks a little off'); }
-  play(); subscribe(em, f.querySelector('button')); if (!env.classList.contains('on')) env.click(); $('#puLeP').textContent = P_.letter.thanks; f.em.value = ''; };
-window.mtBusy = () => onScreen && (Date.now() - played < 9000 || shown === 4 || intro < 1);
+   subscribe(em, f.querySelector('button')); if (!env.classList.contains('on')) env.click(); $('#puLeP').textContent = P_.letter.thanks; f.em.value = ''; };
+window.mtBusy = () => onScreen;   // the book has its own letter page, so the sign-up pop-up waits until someone leaves it
 
 /* ---------- opening night: the cover lifts by itself the first time ---------- */
 let introGo = false; if (!still() && !/static/.test(location.search) && scrollY < 40 && (!location.hash || location.hash === '#home')) { intro = 0; root.classList.add('closed');
